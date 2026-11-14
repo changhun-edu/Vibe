@@ -315,6 +315,9 @@ dialog.lic::backdrop{background:rgba(10,14,20,.5)}
 .pi .prompt{background:var(--surface)}
 mark.blank{background:var(--s3t);color:var(--s3);font-weight:700;border-radius:3px;padding:0 2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 학교 연장통 바로가기로 찾아온 자리 표시 */
+.qfind{animation:qfind 1.2s 3;border-radius:10px;scroll-margin-top:90px}
+@keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(37,99,235,.4)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
 </style>
 </head>
 <body>
@@ -941,6 +944,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
   }
 
   /* ---------- 화면 상태와 브라우저 기록 (주소창에 # 를 남기지 않음) ---------- */
+  /* 학교 연장통 바로가기(?q=낱말): 주소에서 먼저 지우고, 시작한 뒤 그 말이 있는 과정·차시를 펼쳐 보여 줌 */
+  var FIND_Q='';
+  try{FIND_Q=(new URLSearchParams(location.search).get('q')||'').trim();if(FIND_Q){var u0=new URL(location.href);u0.searchParams.delete('q');history.replaceState(history.state,'',u0.pathname+u0.search+u0.hash)}}catch(e){}
   var CLEAN=location.pathname+location.search;
   var cur={tab:1,row:null,dlg:false};
   var dlg=document.getElementById('licDlg'),licBtn=document.getElementById('licOpen');
@@ -1074,6 +1080,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
     if(hashTab)select(start,true);
   }
   updateProgress();
+
+  /* 과정(탭) → 차시(펼침) → ‘어떻게’ 칸 순서로 열고 그 자리를 표시. 뒤로가기로 하나씩 되돌아감 */
+  (function findOnOpen(){
+    if(!FIND_Q)return;
+    var norm=function(t){return String(t).toLowerCase().replace(/\s+/g,'')};
+    var words=FIND_Q.split(/\s+/).filter(function(w){return w.length>=2}).sort(function(a,b){return b.length-a.length});
+    var tries=[norm(FIND_Q)].concat(words.map(norm)).filter(function(w,i,a){return w&&a.indexOf(w)===i});
+    var order=[cur.tab,1,2,3,4].filter(function(v,i,a){return a.indexOf(v)===i});
+    for(var i=0;i<tries.length;i++){var qn=tries[i];
+      for(var j=0;j<order.length;j++){var tab=order[j],pn=panelOf(tab);
+        if(!pn||norm(pn.textContent).indexOf(qn)<0)continue;
+        var hit=null,walk=document.createTreeWalker(pn,NodeFilter.SHOW_ELEMENT),n;
+        while((n=walk.nextNode()))if(!/^(SCRIPT|STYLE|SELECT|OPTION|BUTTON|INPUT|TEXTAREA)$/.test(n.tagName)&&norm(n.textContent).indexOf(qn)>=0&&(!hit||hit.contains(n)))hit=n;
+        if(!hit)continue;
+        var det=hit.closest('tr.detail'),row=det?det.previousElementSibling:hit.closest('tr.row'),key=row&&row.getAttribute('data-key');
+        apply({tab:tab,row:key||null,dlg:false});record({tab:tab,row:key||null,dlg:false},'push');
+        var how=hit.closest('.how');if(how&&how.hidden){var hb=how.parentElement.querySelector('.howbtn');if(hb)hb.click()}
+        for(var d=hit.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
+        var t=hit.closest('li,p,pre,tr,div')||hit;
+        setTimeout(function(){t.scrollIntoView({block:'center'});t.classList.add('qfind');setTimeout(function(){t.classList.remove('qfind')},4000)},120);
+        return}
+    }
+  })();
 })();
 </script>
 </body>
