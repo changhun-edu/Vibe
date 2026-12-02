@@ -1,1 +1,571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음 만나는 말들 · 바이브 코딩 입문 용어 안내</title>
+<meta name="description" content="바이브 코딩 입문 연수 1·2차시에서 만나는 용어를 학교 비유로 익히는 안내 페이지와 짝 맞추기 게임">
+<!-- 글꼴: 고운바탕(제목), Pretendard(본문) — 모두 SIL Open Font License 1.1 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+/* 길잡이(index.html)와 같은 색·글꼴. 첫 화면은 칠판 위의 '파일이 주소가 되는 길' 지도 */
+:root{
+  --bg:#f2f4f1; --surface:#ffffff; --soft:#e7ebe5; --fg:#1d2422; --muted:#55615c; --line:#d6ddd6; --head:#e5eae3;
+  --brand:#24443a; --brand-t:#e2ebe6; --chalk:#e9c349; --mint:#9fdcbc; --ok:#2f8a55; --ok-t:#e1f2e7; --warn:#b42318;
+  --f-head:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;
+  --f-body:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131917; --surface:#1a211e; --soft:#212a26; --fg:#e6ece8; --muted:#9caaa3; --line:#2d3833; --head:#222b27;
+  --brand:#9fd0b9; --brand-t:#1d2c26; --ok:#6cc98c; --ok-t:#17301f; --warn:#ff8a80; color-scheme:dark}
+  .board{background:#1f3a31!important}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:32px 16px 56px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+h1{font-family:var(--f-head);font-weight:700;font-size:clamp(32px,8vw,50px);letter-spacing:-.02em;color:var(--brand)}
+h2{font-family:var(--f-head);font-size:clamp(22px,5.5vw,27px);font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--brand);align-self:flex-start;padding-right:28px}
+p{margin:0}
+a{color:inherit}
+section{display:flex;flex-direction:column;gap:16px}
+.sub{font-size:14px;color:var(--muted)}
+.lead{color:var(--muted);max-width:62ch}
+.back{font-size:14px;font-weight:600;color:var(--brand);text-underline-offset:3px;align-self:flex-start}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.ui{font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap;font-size:.95em}
 
+/* 첫 화면: 길 지도 */
+header.hero{display:flex;flex-direction:column;gap:14px}
+.board{background:var(--brand);color:#eef3ef;border-radius:16px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.board-legend{display:flex;gap:18px;font-size:13px;color:rgba(238,243,239,.75)}
+.board-legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:0}
+.route li{position:relative;display:flex}
+.route li+li::before{content:"";position:absolute;left:-7px;top:26px;width:14px;height:2px;background:rgba(238,243,239,.45)}
+.stop{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 2px;width:100%;border-radius:10px;text-align:center}
+.stop:hover{background:rgba(255,255,255,.07)}
+.stop .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.stop span.t{display:flex;flex-direction:column;align-items:center}
+.stop b{font-size:14px;font-weight:700;line-height:1.35}
+.stop small{font-size:11.5px;color:rgba(238,243,239,.6);line-height:1.35}
+.board-note{font-size:13px;color:rgba(238,243,239,.72)}
+@media (max-width:700px){
+  .route{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .route li+li::before{display:none}
+  .stop{flex-direction:row;text-align:left;gap:10px;align-items:center}
+  .stop .dot{width:34px;height:34px;font-size:14px;flex:none}
+  .stop span.t{align-items:flex-start}
+}
+
+/* 도구 줄 */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 240px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+.search:focus{border-color:var(--brand)}
+.toggle-only{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.toggle-only input{width:18px;height:18px;accent-color:var(--brand)}
+/* 차례 막대: 묶음별 진도, 화면 위에 고정 */
+.chap{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chap::-webkit-scrollbar{display:none}
+.chap button{font:inherit;flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font-size:14px;font-weight:600}
+.chap button:hover{border-color:var(--brand)}
+.chap i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--surface);font-size:12px;font-weight:800;display:grid;place-items:center}
+.chap small{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap button.full{border-color:var(--ok);background:var(--ok-t)}
+.chap button.full small{color:var(--ok)}
+.total{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.total b{color:var(--ok)}
+
+/* 용어 묶음과 카드 */
+.group{display:flex;flex-direction:column;gap:12px;scroll-margin-top:64px}
+.group+.group{margin-top:22px}
+.g-head{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.g-head .g-no{grid-row:1/3;width:40px;height:40px;border-radius:10px;background:var(--brand);color:var(--surface);font-family:var(--f-head);font-weight:700;font-size:20px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.g-head h3{font-family:var(--f-head);font-size:23px;line-height:1.2}
+.g-head .g-w{font-size:13.5px;color:var(--muted);grid-column:2}
+.g-head .g-c{grid-row:1/3;grid-column:3;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:72px}
+.t-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t-head h4{margin:0;font-family:var(--f-head);font-size:25px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.t-head h4 small{display:block;font-family:var(--f-body);font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+.know{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;background:var(--surface);color:var(--muted)}
+.know input{width:16px;height:16px;margin:0;accent-color:var(--ok)}
+.know:hover{border-color:var(--ok);color:var(--ok)}
+/* 이 페이지의 한 가지 강조: 학교 비유를 형광펜 칠한 교재 문장처럼 */
+.metaphor{font-family:var(--f-head);font-size:19px;font-weight:700;line-height:1.45;color:var(--fg)}
+.metaphor small{display:block;font-family:var(--f-body);font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:1px}
+.metaphor mark{background:linear-gradient(transparent 58%,rgba(233,195,73,.55) 58%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mean{font-size:15.5px;line-height:1.65}
+.t-more{display:flex;flex-direction:column;gap:8px}
+.screen{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.6}
+.lab{flex:none;font-size:12px;font-weight:700;color:var(--muted);min-width:30px}
+.mistake{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.6;background:#fbefe9;border-radius:8px;padding:8px 10px;color:#6b2617}
+.mistake .lab{color:var(--warn)}
+@media (prefers-color-scheme: dark){.mistake{background:#3a201b;color:#f3c9bf}.metaphor mark{background:linear-gradient(transparent 58%,rgba(233,195,73,.35) 58%)}}
+/* 알아요 누른 카드는 접어서 남은 말에 집중 */
+.term.known{background:var(--ok-t);border-color:transparent;gap:6px;padding-bottom:14px}
+.term.known .mean,.term.known .t-more,.term.known .t-foot{display:none}
+.term.known .metaphor{font-size:16px}
+.term.known .know{border-color:var(--ok);color:var(--ok);background:var(--surface)}
+.term.known .t-head h4{font-size:21px}
+.t-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);font-size:13px}
+.when{font-weight:700;color:var(--brand);background:var(--brand-t);border-radius:6px;padding:1px 8px}
+.t-foot a{color:var(--muted);text-underline-offset:3px}
+.t-foot a:hover{color:var(--brand)}
+.empty{padding:24px;text-align:center;color:var(--muted);background:var(--surface);border-radius:12px;border:1px dashed var(--line)}
+.found{animation:found 1.2s 3}
+@keyframes found{0%,40%{box-shadow:0 0 0 4px rgba(233,195,73,.7)}100%{box-shadow:0 0 0 0 rgba(233,195,73,0)}}
+
+/* 모델 고르기 상자 */
+.mbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--chalk);border-radius:4px 12px 12px 4px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.mbox h4{margin:0;font-family:var(--f-head);font-size:18px}
+.pickguide{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pickguide li{background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.pickguide b{font-size:15px}
+.pickguide span{font-size:13.5px;color:var(--muted);line-height:1.5}
+.pickguide em{font-style:normal;font-weight:700;color:var(--brand);font-size:14px}
+.mtable{width:100%;border-collapse:collapse;font-size:14.5px}
+.mtable th,.mtable td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.mtable th{font-size:13px;color:var(--muted);border-top:0}
+.mtable td:first-child{font-weight:700;white-space:nowrap}
+.mnote{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.pickguide{grid-template-columns:1fr}.mtable td:first-child{white-space:normal}}
+
+/* 영어 버튼 번역표 */
+.btn-table{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.btn-table table{width:100%;border-collapse:collapse;font-size:14.5px}
+.btn-table th{background:var(--head);text-align:left;padding:10px 12px;font-size:13.5px;white-space:nowrap}
+.btn-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.btn-table td:first-child{white-space:nowrap}
+.btn-table td.ko{font-weight:700;color:var(--brand)}
+.where{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:5px;padding:0 6px;margin-left:6px}
+@media (max-width:640px){
+  .btn-table thead{display:none}
+  .btn-table table,.btn-table tbody,.btn-table tr,.btn-table td{display:block}
+  .btn-table tr{padding:10px 12px;border-top:1px solid var(--line)}
+  .btn-table tr:first-child{border-top:0}
+  .btn-table td{border:0;padding:2px 0}
+}
+
+/* 짝 맞추기 */
+.game{background:var(--surface);border:2px solid var(--brand);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.g-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1.5px solid var(--brand);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:var(--surface);color:var(--brand);padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--surface)}
+.score{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.score b{color:var(--ok)}
+.g-help{font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.pick{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:56px;line-height:1.45;transition:background .15s,border-color .15s}
+.pick.tm{font-family:var(--f-head);font-weight:700;font-size:18px}
+.pick.an{font-size:15px}
+.pick:hover{border-color:var(--brand)}
+.pick[aria-pressed="true"]{border-color:var(--chalk);background:#fbf3d6;color:#2a2a1a;box-shadow:0 0 0 2px var(--chalk)}
+.pick.done{border-color:var(--ok);background:var(--ok-t);color:var(--ok);cursor:default}
+.pick.done::after{content:" ✓";font-weight:800}
+.pick.no{animation:no .35s}
+@keyframes no{25%{transform:translateX(-5px);border-color:var(--warn)}75%{transform:translateX(5px);border-color:var(--warn)}}
+.win{background:var(--brand);color:#eef3ef;border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.win p{font-family:var(--f-head);font-size:19px;font-weight:700;color:var(--chalk)}
+.win .btn{background:var(--chalk);color:#1d2422;border-color:var(--chalk)}
+@media (max-width:560px){.cols{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:8px}.pick{padding:10px}.pick.tm{font-size:16px}.pick.an{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 바닥글 */
+footer{border-top:2px solid var(--brand);padding-top:20px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:var(--muted)}
+.f-name{font-family:var(--f-head);font-size:16px;font-weight:700;color:var(--fg)}
+.lic summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.lic pre{margin:8px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:12px;line-height:1.55;white-space:pre-wrap;max-height:50vh;overflow:auto}
+
+/* 인쇄: A4 한 장 요약만 */
+.print-sheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .wrap>*:not(.print-sheet){display:none!important}
+  .wrap{padding:0;max-width:none;gap:0}
+  .print-sheet{display:block}
+  .print-sheet h1{font-size:20pt;color:#000;margin-bottom:2mm}
+  .print-sheet .p-sub{font-size:10pt;color:#333;margin-bottom:5mm}
+  .p-route{display:flex;flex-wrap:wrap;gap:1.5mm;align-items:center;margin-bottom:5mm;font-size:10pt;font-weight:700}
+  .p-route span{border:1px solid #000;border-radius:2mm;padding:1mm 2.5mm}
+  .p-route i{font-style:normal}
+  .print-sheet table{width:100%;border-collapse:collapse;font-size:10pt}
+  .print-sheet th,.print-sheet td{border:1px solid #888;padding:1.6mm 2.2mm;text-align:left;vertical-align:top}
+  .print-sheet th{background:#eee}
+  .print-sheet td:first-child{font-weight:700;white-space:nowrap}
+  .p-foot{margin-top:4mm;font-size:9pt;color:#444}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <a class="back" href="./">← 바이브 코딩 연수 길잡이로</a>
+  <h1>처음 만나는 말들</h1>
+  <p class="lead">입문 연수 1·2차시에 나오는 낯선 말과 AI 모델 이야기를 학교에 빗대어 정리했습니다. 내가 만든 파일 한 장이 어떤 길을 거쳐 인터넷 주소가 되는지부터 보세요.</p>
+  <div class="board">
+    <p class="board-legend"><span style="--c:var(--chalk)">1차시: 만들기</span><span style="--c:var(--mint)">2차시: 올리고 게시하기</span></p>
+    <ol class="route" id="route"></ol>
+    <p class="board-note">동그라미를 누르면 그 말의 설명으로 이동합니다.</p>
+  </div>
+</header>
+
+<section aria-labelledby="h-words">
+  <h2 id="h-words">용어 카드</h2>
+  <p class="sub">이미 아는 말은 '알아요'를 누르면 카드가 접힙니다. 표시는 이 기기의 브라우저에만 저장됩니다.</p>
+  <nav class="chap" id="chap" aria-label="용어 묶음 바로 가기"></nav>
+  <p class="total" id="total" aria-live="polite"></p>
+  <div class="tools">
+    <input type="search" class="search" id="q" placeholder="찾을 말을 입력하세요. 예: 커밋, 저장소, 404" aria-label="용어 찾기">
+    <label class="toggle-only"><input type="checkbox" id="onlyNew"> 모르는 말만 보기</label>
+    <button type="button" class="btn" id="printBtn">A4 한 장으로 인쇄</button>
+  </div>
+  <div id="groups"></div>
+  <p class="empty" id="none" hidden>찾는 말이 없습니다. 다른 말로 찾아보거나 검색어를 지워 주세요.</p>
+</section>
+
+<section aria-labelledby="h-game" id="gameSec">
+  <h2 id="h-game">짝 맞추기</h2>
+  <p class="sub">왼쪽 용어를 누른 다음, 오른쪽에서 짝이 되는 설명을 누르세요. 전자칠판에 띄워 다 함께 해도 좋습니다.</p>
+  <div class="game" id="game">
+    <div class="g-bar">
+      <div class="seg" role="group" aria-label="맞출 내용">
+        <button type="button" data-mode="m" aria-pressed="true">학교 비유로 맞추기</button>
+        <button type="button" data-mode="d" aria-pressed="false">뜻으로 맞추기</button>
+      </div>
+      <p class="score" id="score" aria-live="polite"></p>
+    </div>
+    <div class="cols">
+      <div class="col" id="colT" aria-label="용어"></div>
+      <div class="col" id="colA" aria-label="설명"></div>
+    </div>
+    <div class="win" id="win" hidden><p id="winMsg"></p><button type="button" class="btn" id="again">새 문제로 다시 하기</button></div>
+    <div><button type="button" class="btn" id="shuffle">다른 용어로 섞기</button></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-btn">
+  <h2 id="h-btn">영어 버튼 번역표</h2>
+  <p class="sub">GitHub와 Vercel 화면은 영어로 나옵니다. 2차시에 누르는 순서대로 정리했습니다.</p>
+  <div class="btn-table"><table>
+    <thead><tr><th>화면의 버튼</th><th>우리말 뜻</th><th>언제 누르나요</th></tr></thead>
+    <tbody id="btnRows"></tbody>
+  </table></div>
+</section>
+
+<div class="print-sheet" aria-hidden="true">
+  <h1>처음 만나는 말들</h1>
+  <p class="p-sub">바이브 코딩 입문 연수 1·2차시 핵심 용어 (노트북 옆에 두고 보세요)</p>
+  <div class="p-route" id="pRoute"></div>
+  <table><thead><tr><th>용어</th><th>한 줄 뜻</th><th>학교 비유</th></tr></thead><tbody id="pRows"></tbody></table>
+  <p class="p-foot">바이브 코딩 연수 길잡이 · 만든이 2026 최창훈</p>
+</div>
+
+<footer>
+  <p class="f-name">만든이 2026 최창훈</p>
+  <p>용어 설명과 비유, 게임은 만든이가 직접 작성했습니다. 문의 sig101@hanmail.net</p>
+  <p>GitHub, Vercel, Google, Claude, ChatGPT, Gemini 등 서비스 이름은 각 회사의 상표이며, 이 페이지는 해당 회사와 관계가 없습니다. 버튼 이름은 2026년 10월 화면 기준이며 바뀔 수 있습니다.</p>
+  <details class="lic">
+    <summary>글꼴 라이선스 (고운바탕, Pretendard: SIL OFL 1.1)</summary>
+    <p>Pretendard에는 Source Han Sans(Copyright 2014-2021 Adobe), Inter(Copyright 2016-2020 The Inter Project Authors), M PLUS 1p(Copyright 2016 M+ FONTS PROJECT)가 포함되어 있습니다.</p>
+<pre>Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) and the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
+  </details>
+</footer>
+</div>
+
+<script>
+(function(){
+  /* ---------- 용어 데이터: [id, 용어, 읽기·다른 이름, 한 줄 뜻, 학교 비유, 화면에서는, 자주 하는 실수, 쓰는 차시, 길잡이 찾기 낱말, 인쇄판 포함] ---------- */
+  var G=[
+    {t:'준비',w:'연수 전날까지',items:[
+      ['google','구글 계정','Google 계정','구글 서비스에 들어가는 내 아이디입니다. AI와 Firebase에 쓰고, 다른 사이트 가입에도 쓸 수 있습니다.','교직원 출입증','[로그인], [Sign in with Google]','학교 업무용 계정은 관리자 설정 때문에 막힐 수 있습니다. 개인 Gmail 계정을 권장합니다.','준비','구글 계정',1],
+      ['twofa','2단계 인증','2-Step Verification','비밀번호를 넣은 뒤 휴대폰으로 한 번 더 본인 확인을 하는 것입니다.','출입증을 보여 준 뒤 얼굴까지 확인받기','휴대폰에 "로그인하려는 사람이 본인입니까?" 알림','휴대폰을 두고 오면 새 노트북에서 로그인하지 못합니다.','준비','2단계 인증',0],
+      ['browser','브라우저','크롬(Chrome)','웹페이지를 화면에 보여 주는 프로그램입니다. 이 연수는 크롬을 씁니다.','게시물을 읽는 눈','주소창, 새로고침 버튼, 탭','다른 브라우저나 오래된 버전은 화면과 버튼 위치가 다를 수 있습니다.','준비','크롬',0]]},
+    {t:'AI 알기',w:'1차시',extra:'models',items:[
+      ['model','모델','AI 모델','AI의 두뇌에 해당하는 것입니다. 같은 서비스 안에도 빠른 모델, 똑똑한 모델 등 여러 모델이 있습니다.','같은 도우미 회사에 속한 여러 도우미','입력창 근처의 모델 이름 메뉴(모델 선택)','무료 기본 모델에 긴 코드를 맡기면 중간에 끊기기 쉽습니다. 긴 코드는 상위 모델이나 유료 요금제로 하세요.','1차시','유료 생성형 AI',1],
+      ['thinking','빠른 모델과 생각하는 모델','추론 모델, Thinking','빠른 모델은 바로 답하고, 생각하는 모델은 먼저 따져 본 뒤 답합니다. 어려운 일일수록 생각하는 모델이 정확합니다.','바로 답하는 도우미와 메모하며 따져 보는 도우미','[Fast], [Thinking], 답변 전 "생각 중" 표시','글자 색 하나 바꾸는 데 생각하는 모델을 쓰면 오래 기다립니다. 오류 해결이나 새 기능처럼 어려운 일에 쓰세요.','1차시','',0],
+      ['family','모델 이름','Haiku·Sonnet·Opus, Flash·Pro 등','회사마다 모델에 이름을 붙이고 숫자로 버전을 매깁니다. 보통 작은 모델은 빠르고, 큰 모델은 똑똑하지만 느립니다.','경력에 따라 다른 도우미 직급','모델 선택 메뉴의 이름과 숫자','버전 숫자는 몇 달마다 바뀌니 외울 필요가 없습니다. "빠른 쪽인지, 똑똑한 쪽인지"만 알면 됩니다.','1차시','',0],
+      ['limit','사용량 한도','Usage limit','요금제마다 일정 시간 동안 AI에게 보낼 수 있는 양이 정해져 있습니다. 상위 모델일수록 빨리 줄어듭니다.','도우미의 하루 근무 시간','"한도에 도달했습니다" 안내와 다시 쓸 수 있는 시각','한 대화창에 긴 코드를 계속 붙여 넣으면 한도가 빨리 닳습니다. 주제가 바뀌면 새 대화를 여세요.','1차시','',0],
+      ['context','대화창과 맥락','컨텍스트, 새 대화','AI는 같은 대화창 안에서 오간 내용만 기억합니다. 새 대화를 열면 앞의 내용을 모릅니다.','한 권의 업무 수첩','[새 대화], [New chat]','새 대화에서 "아까 만든 거 고쳐 줘"라고 하면 모릅니다. 고칠 코드를 다시 붙여 넣으세요. 대화가 너무 길어지면 앞 내용을 놓치기도 합니다.','1차시','새 대화',1],
+      ['hallu','환각','할루시네이션','AI가 사실이 아닌 내용을 그럴듯하게 지어내는 것입니다.','자신 있게 틀리게 말하는 신입 도우미','답변은 매끄럽지만 출처가 없거나 틀린 날짜, 규정','규정, 날짜, 법 조항, 링크는 AI 답을 그대로 믿지 말고 원문에서 확인하세요.','1차시','',0]]},
+    {t:'만들기',w:'1차시',items:[
+      ['ai','생성형 AI','Claude, ChatGPT, Gemini','말로 요청하면 글이나 코드를 만들어 주는 AI입니다.','원고를 대신 써 주는 도우미','대화 입력창과 답변 화면','무료 버전은 긴 코드를 중간에 끊거나 사용 횟수가 금방 끝납니다.','1차시','바이브 코딩이란',1],
+      ['prompt','프롬프트','요청문','AI에게 보내는 요청 문장입니다. 누가, 무엇을, 어떤 기능과 디자인으로 쓸지 적습니다.','도우미에게 주는 작업 요청서','입력창에 쓰는 글','여러 기능을 한꺼번에 요청하면 기존 기능이 망가지기 쉽습니다. 하나씩 요청하세요.','1차시','첫 페이지 만들기',1],
+      ['code','코드','소스 코드','컴퓨터가 알아듣는 약속된 글입니다. AI가 써 주므로 직접 쓰지 않아도 됩니다.','게시물의 원고','회색이나 검은 상자, 오른쪽 위 [복사] 또는 [Copy]','상자 일부만 끌어서 복사하면 코드가 빠집니다. [복사] 버튼을 쓰세요.','1차시','복사',0],
+      ['html','HTML·CSS·JavaScript','웹의 세 가지 말','HTML은 내용, CSS는 꾸밈, JavaScript는 움직임을 맡습니다.','게시물의 글, 꾸밈, 동작','코드 안의 &lt;html&gt;, &lt;style&gt;, &lt;script&gt;','세 파일로 나눠 받으면 올리기 복잡합니다. "index.html 하나에 모두 넣어 주세요"라고 요청하세요.','1차시','HTML, CSS, JavaScript',0],
+      ['index','index.html','인덱스 에이치티엠엘','웹사이트의 첫 페이지 파일 이름입니다. 주소로 들어오면 이 파일이 먼저 열립니다.','게시판 맨 앞 게시물','저장할 때 파일 이름 칸','Index.html처럼 대문자로 쓰거나 index.html.txt로 저장되면 열리지 않습니다.','1차시','index.html 만들기',1],
+      ['ext','확장자','.html, .txt','파일 이름 끝의 점 뒤 글자로, 파일의 종류를 나타냅니다.','서류 종류 표시','메모장 저장 창의 [파일 형식]','확장자가 숨겨져 있으면 .txt인지 모릅니다. 파일 탐색기 [보기]에서 [파일 확장명]을 켜세요.','1차시','모든 파일',0],
+      ['notepad','메모장과 UTF-8','인코딩','메모장은 글자만 저장하는 프로그램이고, UTF-8은 한글이 깨지지 않게 저장하는 방식입니다.','원고지와 글자 규격','저장 창의 [인코딩] 칸','한글이 깨져 보이면 UTF-8로 다시 저장하세요.','1차시','UTF-8',0]]},
+    {t:'올리기',w:'2차시',items:[
+      ['github','GitHub','깃허브','코드 파일을 온라인에 보관하고, 고친 기록을 남기는 서비스입니다.','학교 자료 보관실','오른쪽 위 [+] 버튼','Vercel 가입을 GitHub와 다른 방법으로 하면 둘이 연결되지 않습니다.','2차시','GitHub에 올리기',1],
+      ['repo','저장소','Repository, 리포지토리','사이트 하나의 파일을 담는 온라인 폴더입니다. 사이트마다 하나씩 만듭니다.','보관실 안 내 서랍','[New repository], [Repository name]','이름에 한글이나 띄어쓰기를 넣으면 주소가 이상해집니다. 영어 소문자와 -만 쓰세요.','2차시','New repository',1],
+      ['public','Public과 Private','공개와 비공개','저장소를 누구나 볼 수 있게 할지, 나만 볼지 정합니다.','유리문 서랍과 잠긴 서랍','저장소 만들 때 고르는 동그라미','공개 저장소에 학생 개인정보나 비밀 키를 올리면 누구나 볼 수 있습니다.','2차시','Public',0],
+      ['upload','업로드','Upload','내 컴퓨터의 파일을 인터넷으로 올리는 일입니다.','서랍에 원고 넣기','[uploading an existing file], [Add file] → [Upload files]','폴더째 끌어다 놓으면 index.html이 폴더 안에 들어가 404가 납니다. 파일만 끌어다 놓으세요.','2차시','uploading an existing file',0],
+      ['commit','커밋','Commit','바뀐 내용을 설명과 함께 저장소에 확정하는 일입니다.','날짜 도장 찍고 서랍에 넣기','[Commit changes]','파일을 끌어다 놓기만 하고 [Commit changes]를 누르지 않으면 저장되지 않습니다.','2차시','Commit changes',1]]},
+    {t:'게시하기',w:'2차시',items:[
+      ['vercel','Vercel','버셀','저장소를 지켜보다가 인터넷에 게시해 주는 서비스입니다.','서랍을 지켜보는 게시 담당자','[Continue with GitHub]','GitHub 계정으로 가입해야 저장소를 바로 가져올 수 있습니다.','2차시','Vercel로 배포하기',1],
+      ['import','가져오기','Import','GitHub 저장소를 Vercel 프로젝트로 연결하는 일입니다.','게시 담당자에게 내 서랍 알려 주기','저장소 이름 옆 [Import]','저장소가 목록에 없으면 [Adjust GitHub App Permissions]에서 접근을 허용하세요.','2차시','Import',0],
+      ['deploy','배포','Deploy, 디플로이','누구나 주소로 볼 수 있게 인터넷에 게시하는 일입니다.','게시판에 붙이기','[Deploy], 끝나면 축하 화면','배포 중에 창을 닫아도 괜찮습니다. 1분쯤 뒤 프로젝트 화면에서 결과를 확인하세요.','2차시','Deploy',1],
+      ['domain','도메인','주소, URL','내 사이트의 인터넷 주소입니다. Vercel은 …vercel.app 주소를 줍니다.','게시판 위치','프로젝트 화면의 [Domains]','배포 기록에 나오는 긴 주소 대신 [Domains]의 짧은 주소를 공유하세요.','2차시','Domains',1],
+      ['redeploy','자동 재배포','다시 게시','GitHub에서 고치고 커밋하면 Vercel이 알아서 다시 게시합니다.','새 원고를 넣으면 게시물도 바뀜','[Deployments] 목록에 새 줄이 생김','반영까지 1~2분 걸립니다. 바로 새로고침하면 예전 화면이 보일 수 있습니다.','2차시','자동 재배포',1]]},
+    {t:'확인하기',w:'2차시',items:[
+      ['qr','QR 코드','큐알','주소를 휴대폰 카메라로 바로 열 수 있게 바꾼 그림입니다.','게시판 위치 안내 쪽지','길잡이 2차시의 [QR 만들기]','주소 앞 https://가 빠지면 휴대폰이 웹페이지로 알아보지 못할 수 있습니다.','2차시','QR 만들기',1],
+      ['cache','새로고침과 캐시','강력 새로고침','브라우저는 빨리 열려고 예전 화면을 기억해 둡니다. 이것을 캐시라고 합니다.','어제 본 게시물을 기억하고 있는 눈','PC는 [Ctrl+Shift+R], 휴대폰은 시크릿 창','고쳤는데 그대로라면 대부분 캐시 때문입니다. 강력 새로고침을 해 보세요.','2차시','Ctrl+Shift+R',0],
+      ['404','404','찾을 수 없음','주소로 들어갔는데 보여 줄 파일이 없다는 뜻입니다.','텅 빈 게시판','화면 가운데 큰 404 글자','파일 이름이 index.html인지, 폴더 안이 아니라 저장소 맨 위에 있는지 확인하세요.','2차시','404',0]]}
+  ];
+  /* 모델 고르기 상자: 모델 이름은 자주 바뀌므로 계열 이름만 적고 기준 시점을 밝힘 */
+  var MODELS='<div class="mbox"><h4>어떤 모델을 고를까요</h4><ul class="pickguide">'+
+    '<li><em>빠른 모델</em><b>간단한 수정</b><span>글자 색, 문구, 버튼 하나 바꾸기</span></li>'+
+    '<li><em>기본·균형 모델</em><b>첫 페이지 만들기</b><span>1차시 실습 대부분, 기능 하나씩 추가하기</span></li>'+
+    '<li><em>생각하는·상위 모델</em><b>막혔을 때</b><span>오류 해결, 긴 코드, 여러 기능을 엮을 때</span></li></ul>'+
+    '<table class="mtable"><thead><tr><th>서비스</th><th>빠른 쪽</th><th>똑똑한 쪽</th></tr></thead><tbody>'+
+    '<tr><td>Claude</td><td>Haiku</td><td>Sonnet(균형), Opus(가장 똑똑함)</td></tr>'+
+    '<tr><td>ChatGPT</td><td>기본 응답</td><td>Thinking(생각) 모드</td></tr>'+
+    '<tr><td>Gemini</td><td>Flash, Fast</td><td>Thinking, Pro</td></tr></tbody></table>'+
+    '<p class="mnote">2026년 12월 기준 계열 이름입니다. 모델 이름과 버전 숫자는 자주 바뀌고, 요금제에 따라 고를 수 있는 모델이 다릅니다. 화면의 모델 선택 메뉴에서 확인하세요.</p></div>';
+
+  var ALL=[];G.forEach(function(g){g.items.forEach(function(x){ALL.push(x)})});
+  var BYID={};ALL.forEach(function(x){BYID[x[0]]=x});
+
+  /* 길 지도: [용어 id, 이름, 짧은 설명, 차시] */
+  var ROUTE=[['prompt','말로 설명','프롬프트',1],['ai','AI가 코드 작성','생성형 AI',1],['index','index.html','파일 한 장',1],['repo','GitHub 저장소','서랍에 넣기',2],['commit','커밋','날짜 도장',2],['deploy','Vercel 배포','게시판에 붙이기',2],['domain','내 주소','…vercel.app',2],['qr','QR로 공유','휴대폰으로 열기',2]];
+
+  /* 영어 버튼: [버튼, 어디, 뜻, 언제] */
+  var BTN=[['Sign up / Sign in','공통','가입하기 / 로그인','처음 가입할 때와 들어갈 때'],
+    ['+ → New repository','GitHub','새 저장소 만들기','사이트를 새로 시작할 때'],
+    ['Repository name','GitHub','저장소 이름','영어 소문자와 -로 이름을 쓸 때'],
+    ['Public','GitHub','공개','누구나 볼 수 있는 저장소로 만들 때'],
+    ['Create repository','GitHub','저장소 만들기 완료','이름을 정하고 마지막에'],
+    ['uploading an existing file','GitHub','이미 있는 파일 올리기','빈 저장소에 index.html을 처음 올릴 때'],
+    ['Commit changes','GitHub','변경 내용 저장하기','파일을 올리거나 고친 뒤 꼭'],
+    ['Edit this file (연필)','GitHub','이 파일 고치기','GitHub에서 바로 글자를 고칠 때'],
+    ['Continue with GitHub','Vercel','GitHub 계정으로 계속하기','Vercel에 가입하거나 로그인할 때'],
+    ['Add New… → Project','Vercel','새 프로젝트 추가','사이트를 처음 게시할 때'],
+    ['Install','Vercel','설치(접근 허용)','Vercel이 GitHub 저장소를 보게 허락할 때'],
+    ['Import','Vercel','가져오기','게시할 저장소를 고를 때'],
+    ['Deploy','Vercel','게시하기','설정은 그대로 두고 마지막에'],
+    ['Domains','Vercel','내 주소','공유할 …vercel.app 주소를 확인할 때']];
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ui(t){return t.replace(/\[([^\]]+)\]/g,'<span class="ui">$1</span>')}   /* 데이터는 직접 쓴 글이라 이미 안전한 형태 */
+
+  /* ---------- 저장 ---------- */
+  var KEY='vibe-words-known',known={};
+  try{known=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+
+  /* ---------- 길 지도 ---------- */
+  var route=document.getElementById('route');
+  route.innerHTML=ROUTE.map(function(r,i){return '<li><button type="button" class="stop" data-go="'+r[0]+'" style="--c:var('+(r[3]===1?'--chalk':'--mint')+')"><span class="dot">'+(i+1)+'</span><span class="t"><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></span></button></li>'}).join('');
+  document.getElementById('pRoute').innerHTML=ROUTE.map(function(r){return '<span>'+esc(r[1])+'</span>'}).join('<i>→</i>');
+  route.addEventListener('click',function(e){var b=e.target.closest('.stop');if(b)go(b.getAttribute('data-go'))});
+
+  /* ---------- 카드 ---------- */
+  var groupsEl=document.getElementById('groups');
+  groupsEl.innerHTML=G.map(function(g,gi){
+    return '<div class="group" data-g="'+gi+'" id="g-'+gi+'"><div class="g-head"><span class="g-no">'+(gi+1)+'</span><h3>'+esc(g.t)+'</h3><span class="g-w">'+esc(g.w)+'</span><span class="g-c"></span></div><div class="cards">'+
+      g.items.map(function(x){
+        return '<article class="term'+(known[x[0]]?' known':'')+'" id="w-'+x[0]+'" data-id="'+x[0]+'" data-s="'+esc((x[1]+' '+x[2]+' '+x[3]+' '+x[4]+' '+x[5]).toLowerCase())+'">'+
+          '<div class="t-head"><h4>'+x[1]+'<small>'+esc(x[2])+'</small></h4><label class="know"><input type="checkbox" data-k="'+x[0]+'"'+(known[x[0]]?' checked':'')+'> 알아요</label></div>'+
+          '<p class="metaphor"><small>학교로 치면</small><mark>'+esc(x[4])+'</mark></p>'+
+          '<p class="mean">'+esc(x[3])+'</p>'+
+          '<div class="t-more"><p class="screen"><span class="lab">화면</span><span>'+ui(x[5])+'</span></p><p class="mistake"><span class="lab">주의</span><span>'+ui(esc(x[6]))+'</span></p></div>'+
+          '<div class="t-foot"><span class="when">'+esc(x[7])+'</span>'+(x[8]?'<a href="./?q='+encodeURIComponent(x[8])+'" target="_blank" rel="noopener">길잡이에서 이 단계 보기 ↗</a>':'')+'</div></article>';
+      }).join('')+'</div>'+(g.extra==='models'?MODELS:'')+'</div>';
+  }).join('');
+  document.getElementById('pRows').innerHTML=ALL.filter(function(x){return x[9]}).map(function(x){return '<tr><td>'+x[1]+'</td><td>'+esc(x[3])+'</td><td>'+esc(x[4])+'</td></tr>'}).join('');
+  document.getElementById('btnRows').innerHTML=BTN.map(function(b){return '<tr><td><span class="ui">'+esc(b[0])+'</span><span class="where">'+esc(b[1])+'</span></td><td class="ko">'+esc(b[2])+'</td><td>'+esc(b[3])+'</td></tr>'}).join('');
+
+  var chap=document.getElementById('chap');
+  chap.innerHTML=G.map(function(g,gi){return '<button type="button" data-g="'+gi+'"><i>'+(gi+1)+'</i>'+esc(g.t)+'<small></small></button>'}).join('');
+  chap.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=document.getElementById('g-'+b.getAttribute('data-g'));if(el.hidden){qEl.value='';onlyEl.checked=false;filter()}el.scrollIntoView({block:'start'})});
+  function meter(){
+    var n=0;
+    G.forEach(function(g,gi){
+      var k=g.items.filter(function(x){return known[x[0]]}).length;n+=k;
+      var b=chap.querySelector('button[data-g="'+gi+'"]');b.querySelector('small').textContent=k+'/'+g.items.length;b.classList.toggle('full',k===g.items.length);
+      document.querySelector('#g-'+gi+' .g-c').textContent=k+'/'+g.items.length+' 알아요';
+    });
+    document.getElementById('total').innerHTML=n===ALL.length?'<b>'+ALL.length+'개를 모두 알아요.</b> 입문 연수 준비가 끝났습니다.':ALL.length+'개 중 <b>'+n+'</b>개를 알아요.';
+  }
+  groupsEl.addEventListener('change',function(e){
+    var k=e.target.getAttribute('data-k');if(!k)return;
+    known[k]=e.target.checked;if(!known[k])delete known[k];save();
+    e.target.closest('.term').classList.toggle('known',e.target.checked);meter();filter();
+  });
+
+  /* 찾기·모르는 말만 */
+  var qEl=document.getElementById('q'),onlyEl=document.getElementById('onlyNew');
+  function filter(){
+    var q=qEl.value.trim().toLowerCase().replace(/\s+/g,' '),only=onlyEl.checked,shown=0;
+    groupsEl.querySelectorAll('.group').forEach(function(g){
+      var any=0;
+      g.querySelectorAll('.term').forEach(function(t){
+        var ok=(!q||t.getAttribute('data-s').indexOf(q)>=0)&&(!only||!known[t.getAttribute('data-id')]);
+        t.hidden=!ok;if(ok)any++;
+      });
+      g.hidden=!any;shown+=any;
+    });
+    document.getElementById('none').hidden=shown>0;
+  }
+  qEl.addEventListener('input',filter);onlyEl.addEventListener('change',filter);
+
+  function go(id){
+    var t=document.getElementById('w-'+id);if(!t)return;
+    if(t.hidden){qEl.value='';onlyEl.checked=false;filter()}
+    t.scrollIntoView({block:'start'});t.classList.remove('found');void t.offsetWidth;t.classList.add('found');
+    setTimeout(function(){t.classList.remove('found')},4000);
+  }
+  document.getElementById('printBtn').addEventListener('click',function(){window.print()});
+
+  /* ---------- 짝 맞추기 ---------- */
+  var mode='m',round=[],sel=null,matched=0,tries=0,ROUND=6;
+  var colT=document.getElementById('colT'),colA=document.getElementById('colA'),scoreEl=document.getElementById('score'),win=document.getElementById('win');
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function newRound(){
+    round=shuffle(ALL).slice(0,ROUND);sel=null;matched=0;tries=0;win.hidden=true;
+    colT.innerHTML=round.map(function(x){return '<button type="button" class="pick tm" data-id="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'}).join('');
+    colA.innerHTML=shuffle(round).map(function(x){return '<button type="button" class="pick an" data-id="'+x[0]+'" aria-pressed="false">'+esc(mode==='m'?x[4]:x[3])+'</button>'}).join('');
+    score();
+  }
+  function score(){scoreEl.innerHTML='맞힌 짝 <b>'+matched+'</b> / '+ROUND+', 시도 '+tries+'번'}
+  function pickClick(b){
+    if(b.classList.contains('done'))return;
+    var side=b.classList.contains('tm')?'t':'a';
+    if(!sel||sel.side===side){
+      if(sel)sel.el.setAttribute('aria-pressed','false');
+      if(sel&&sel.el===b){sel=null;return}
+      sel={side:side,el:b};b.setAttribute('aria-pressed','true');return;
+    }
+    tries++;
+    var a=sel.el,ok=a.getAttribute('data-id')===b.getAttribute('data-id');
+    a.setAttribute('aria-pressed','false');sel=null;
+    if(ok){[a,b].forEach(function(x){x.classList.add('done');x.setAttribute('aria-disabled','true')});matched++}
+    else{[a,b].forEach(function(x){x.classList.remove('no');void x.offsetWidth;x.classList.add('no')})}
+    score();
+    if(matched===ROUND){
+      document.getElementById('winMsg').textContent=tries===ROUND?'한 번도 틀리지 않고 6쌍을 모두 맞혔습니다.':'6쌍을 모두 맞혔습니다. '+tries+'번 만에 성공했어요.';
+      win.hidden=false;document.getElementById('again').focus();
+    }
+  }
+  document.getElementById('game').addEventListener('click',function(e){
+    var b=e.target.closest('.pick');if(b){pickClick(b);return}
+    var m=e.target.closest('.seg button');
+    if(m){mode=m.getAttribute('data-mode');document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===m?'true':'false')});newRound();return}
+    if(e.target.id==='again'||e.target.id==='shuffle')newRound();
+  });
+
+  /* ---------- 시작 ---------- */
+  meter();newRound();
+  /* 길잡이에서 ?w=용어id 로 들어오면 그 카드로 이동하고, 주소에서 지움 */
+  try{var w=new URLSearchParams(location.search).get('w');if(w){var u=new URL(location.href);u.searchParams.delete('w');history.replaceState(history.state,'',u.pathname+u.search);setTimeout(function(){go(w)},150)}}catch(e){}
+})();
+</script>
+</body>
+</html>
