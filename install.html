@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>우리 학교에 설치하기 · 바이브 코딩 연수 길잡이</title>
-<meta name="description" content="체험판 대신 학교 전용 주소로 교원 자율연수비 정산, 반별 시간표 만들기를 설치하는 따라 하기 안내">
+<title>인터넷에 올리기 · GitHub와 Vercel 따라 하기</title>
+<meta name="description" content="입문 2차시 내 첫 페이지 올리기와 학교 설치본 만들기를 화면 캡처와 함께 따라 하는 안내">
+<!-- QR 생성: QRCode.js (MIT License) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <!-- 글꼴: 고운바탕(제목), Pretendard(본문) — 모두 SIL Open Font License 1.1 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +161,31 @@ footer{border-top:2px solid var(--brand);padding-top:20px;display:flex;flex-dire
 .found{animation:found 1.2s 3}
 @keyframes found{0%,40%{box-shadow:0 0 0 4px rgba(233,195,73,.7)}100%{box-shadow:0 0 0 0 rgba(233,195,73,0)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 두 갈래 길 */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.path:hover{border-color:var(--brand)}
+.path .pn{font-size:12.5px;font-weight:700;color:var(--muted)}
+.path b{font-family:var(--f-head);font-size:21px;line-height:1.3}
+.path span.pd{font-size:14px;color:var(--muted);line-height:1.55}
+.path .pr{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.path .pr i{font-style:normal;font-size:12.5px;font-weight:600;background:var(--soft);border-radius:6px;padding:1px 8px}
+.path[aria-pressed="true"]{border:2px solid var(--brand);background:var(--brand-t)}
+.path[aria-pressed="true"] .pn{color:var(--brand)}
+.path[aria-pressed="true"] .pn::after{content:"  선택됨";color:var(--ok)}
+@media (max-width:640px){.paths{grid-template-columns:1fr}}
+.place.off{opacity:.4}
+.place .skip{display:none;font-size:12.5px;font-weight:700;color:var(--chalk)}
+.place.off .skip{display:block}
+/* QR */
+.qr-tool{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.qr-row{display:flex;gap:8px;flex-wrap:wrap}
+.qr-row input{flex:1 1 220px;min-width:0;font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.qrBox{background:#fff;padding:10px;border-radius:8px;width:fit-content}
+.qrBox img,.qrBox canvas{display:block;width:180px;height:180px}
+.stage-end .qr-tool{width:100%}
+.stage-end .qr-row input{border-color:transparent}
 </style>
 </head>
 <body>
@@ -166,46 +193,45 @@ footer{border-top:2px solid var(--brand);padding-top:20px;display:flex;flex-dire
 
 <header class="hero">
   <nav class="backs" aria-label="다른 페이지"><a href="./">← 바이브 코딩 연수 길잡이</a><a href="./words.html">처음 만나는 말들(용어 안내)</a></nav>
-  <h1>우리 학교에 설치하기</h1>
-  <p class="lead">체험판 대신 학교 전용 주소로 사이트를 설치합니다. 세 곳에 공간을 만들면, 처음 한 번은 20분 안팎, 두 번째부터는 10분이면 끝납니다.</p>
+  <h1>인터넷에 올리기</h1>
+  <p class="lead" id="lead"></p>
   <div class="board">
     <ol class="places">
-      <li class="place" style="--c:var(--fb)"><span class="nm">Firebase(파이어베이스)</span><b>자료 창고</b><span class="dd">선생님들이 입력한 자료를 보관합니다.</span><span class="no">없으면 여러 사람이 같은 자료를 함께 볼 수 없습니다.</span></li>
+      <li class="place" data-p="fb" style="--c:var(--fb)"><span class="nm">Firebase(파이어베이스)</span><b>자료 창고</b><span class="dd">선생님들이 입력한 자료를 보관합니다.</span><span class="skip">입문 2차시에서는 쓰지 않습니다</span><span class="no">없으면 여러 사람이 같은 자료를 함께 볼 수 없습니다.</span></li>
       <li class="arrow" aria-hidden="true">→</li>
-      <li class="place" style="--c:var(--gh)"><span class="nm">GitHub(깃허브)</span><b>파일 서랍</b><span class="dd">index.html 파일을 넣어 둡니다.</span><span class="no">없으면 파일을 고칠 때마다 처음부터 다시 올려야 합니다.</span></li>
+      <li class="place" data-p="gh" style="--c:var(--gh)"><span class="nm">GitHub(깃허브)</span><b>파일 서랍</b><span class="dd">index.html 파일을 넣어 둡니다.</span><span class="no">없으면 파일을 고칠 때마다 처음부터 다시 올려야 합니다.</span></li>
       <li class="arrow" aria-hidden="true">→</li>
-      <li class="place" style="--c:var(--vc)"><span class="nm">Vercel(버셀)</span><b>주소 만들기</b><span class="dd">파일을 인터넷 주소로 바꿔 줍니다.</span><span class="no">없으면 주소가 없어 선생님들이 들어올 수 없습니다.</span></li>
+      <li class="place" data-p="vc" style="--c:var(--vc)"><span class="nm">Vercel(버셀)</span><b>주소 만들기</b><span class="dd">파일을 인터넷 주소로 바꿔 줍니다.</span><span class="no">없으면 주소가 없어 선생님들이 들어올 수 없습니다.</span></li>
     </ol>
-    <p class="board-foot"><span><b>20분</b>처음 한 번</span><span><b>10분</b>두 번째부터</span><span><b>0원</b>무료 사용 한도 안에서</span></p>
+    <p class="board-foot" id="boardFoot"></p>
   </div>
 </header>
 
-<section aria-labelledby="h-why">
+<section aria-labelledby="h-path">
+  <h2 id="h-path">무엇을 하러 오셨나요</h2>
+  <div class="paths" id="paths">
+    <button type="button" class="path" data-path="intro" aria-pressed="false"><span class="pn">길 1</span><b>내 첫 페이지 올리기</b><span class="pd">입문 2차시 실습입니다. 1차시에 AI로 만든 index.html을 내 주소로 올리고 휴대폰으로 확인합니다.</span><span class="pr"><i>GitHub</i><i>Vercel</i><i>공유하고 고쳐 보기</i><i>60분</i></span></button>
+    <button type="button" class="path" data-path="school" aria-pressed="false"><span class="pn">길 2</span><b>우리 학교에 설치하기</b><span class="pd">체험판 대신 자율연수비 정산, 반별 시간표를 학교 전용 주소로 설치합니다.</span><span class="pr"><i>Firebase</i><i>GitHub</i><i>Vercel</i><i>20분 안팎</i></span></button>
+  </div>
+</section>
+
+<section aria-labelledby="h-why" data-only="school">
   <h2 id="h-why">왜 직접 설치해야 하나요</h2>
   <div class="why">
     <div><span class="tag">책에 안내된 주소</span><h3>체험판</h3><ul><li>바로 쓸 수 있습니다.</li><li>입력한 자료는 제작자의 저장소에 쌓입니다.</li><li>가상의 자료로 기능을 둘러보는 용도입니다.</li></ul></div>
-    <div class="mine"><span class="tag">이 페이지에서 만드는 것</span><h3>학교 설치본</h3><ul><li>학교 전용 주소가 생깁니다.</li><li>자료는 학교가 만든 저장소에만 쌓이고, 제작자는 볼 수 없습니다.</li><li>자료의 관리 주체와 책임이 학교로 분명해집니다.</li></ul></div>
+    <div class="mine"><span class="tag">길 2에서 만드는 것</span><h3>학교 설치본</h3><ul><li>학교 전용 주소가 생깁니다.</li><li>자료는 학교가 만든 저장소에만 쌓이고, 제작자는 볼 수 없습니다.</li><li>자료의 관리 주체와 책임이 학교로 분명해집니다.</li></ul></div>
   </div>
   <p class="sub why-p">실제 업무에 체험판을 쓰면 교직원 이름, 지출 내역, 학급 구성 같은 정보가 외부 저장소에 남습니다. 학교와 제작자 모두에게 부담이 되는 일이라, 학교가 직접 설치해 쓰도록 설치본을 따로 제공합니다. 여기서 설치란 프로그램을 까는 것이 아니라 index.html 파일 하나를 우리 학교에 맞게 고쳐 인터넷에 올리는 일입니다.</p>
 </section>
 
 <section aria-labelledby="h-prep">
   <h2 id="h-prep">시작하기 전에</h2>
-  <div class="prep">
-    <dl>
-      <dt>계정</dt><dd><b>학교 구글 계정</b> 하나로 Firebase, GitHub, Vercel에 모두 가입합니다. 학교가 관리하는 계정이어야 담당자가 바뀌어도 이어서 관리할 수 있습니다.<br><span class="sub">연수 실습용으로 따라 할 때는 개인 Gmail 계정을 써도 됩니다.</span></dd>
-      <dt>설치할 사이트</dt><dd><div class="pick-site" id="pickSite">
-        <button type="button" data-site="fee" aria-pressed="true"><b>교원 자율연수비 정산</b><small>training-fee-manager.vercel.app</small></button>
-        <button type="button" data-site="tt" aria-pressed="false"><b>반별 시간표 만들기</b><small>elementary-class-timetable.vercel.app</small></button>
-      </div></dd>
-      <dt>내려받기</dt><dd id="dlLine"></dd>
-    </dl>
-  </div>
+  <div class="prep"><dl id="prepList"></dl></div>
 </section>
 
 <section aria-labelledby="h-steps" id="stepsSec">
   <h2 id="h-steps">따라 하기</h2>
-  <p class="sub">한 단계를 마치면 '했어요'를 누르세요. 체크는 이 기기의 브라우저에만 저장됩니다. 그림을 누르면 크게 볼 수 있습니다. 2026년 화면 기준이며 메뉴 이름은 바뀔 수 있습니다.</p>
+  <p class="sub">한 단계를 마치면 '했어요'를 누르세요. 체크는 길마다 따로, 이 기기의 브라우저에만 저장됩니다. 그림을 누르면 크게 볼 수 있습니다. 2026년 화면 기준이며 메뉴 이름은 바뀔 수 있습니다.</p>
   <div class="stages" role="tablist" id="stages"></div>
   <div id="stagePanels"></div>
 </section>
@@ -213,17 +239,41 @@ footer{border-top:2px solid var(--brand);padding-top:20px;display:flex;flex-dire
 <section aria-labelledby="h-faq" class="faq">
   <h2 id="h-faq">막혔을 때</h2>
   <div>
-    <details><summary>사이트 첫 화면에 "네트워크 인증에 실패했습니다"가 나와요</summary><div class="ans"><p>Firebase 9단계의 익명 로그인이 꺼져 있습니다. Authentication → 로그인 방법에서 익명을 켜고 저장하세요.</p></div></details>
+    <details><summary>Vercel 주소에 들어가면 404가 떠요</summary><div class="ans"><p>파일 이름이 정확히 index.html(소문자)인지, 폴더째 올려 폴더 안에 들어가 있지 않은지 확인하세요. 저장소 맨 위에 index.html이 바로 보여야 합니다.</p></div></details>
+    <details><summary>GitHub에서 고쳤는데 사이트가 그대로예요</summary><div class="ans"><p>Commit 후 다시 게시되기까지 1~2분 걸립니다. 그래도 같으면 PC는 Ctrl+Shift+R, 휴대폰은 시크릿 창으로 열어 보세요.</p></div></details>
+    <details><summary>사이트 첫 화면에 "네트워크 인증에 실패했습니다"가 나와요</summary><div class="ans"><p>길 2의 Firebase 9단계, 익명 로그인이 꺼져 있습니다. Authentication → 로그인 방법에서 익명을 켜고 저장하세요.</p></div></details>
     <details><summary>Vercel에 내 저장소가 보이지 않아요</summary><div class="ans"><p>Vercel 4단계의 Install을 하지 않았거나, 일부 저장소만 허용한 경우입니다. GitHub 연결 화면에서 해당 저장소 접근을 허용하세요.</p></div></details>
     <details><summary>Vercel이 2단계 인증을 켜라고 해요</summary><div class="ans"><p>Skip securing my account를 눌러 넘어가도 됩니다. 계정이 위험해지는 것이 아니라 '나중에'라는 뜻이며, Settings → Security에서 언제든 켤 수 있습니다.</p></div></details>
-    <details><summary>GitHub 저장소를 Public으로 해도 되나요</summary><div class="ans"><p>Public은 누구나 파일 내용을 볼 수 있습니다. 올리기 전에 index.html에 비밀번호나 학생·교직원 개인정보가 들어 있지 않은지 확인하세요. 입력한 자료는 파일이 아니라 Firebase에 쌓이므로 저장소에는 남지 않습니다.</p></div></details>
-    <details><summary>설치한 뒤 파일을 고치고 싶어요</summary><div class="ans"><p>GitHub 저장소의 index.html을 고치고 Commit changes를 누르면 1~2분 뒤 같은 주소에 자동으로 반영됩니다. 선생님들께 새 주소를 안내할 필요가 없습니다.</p></div></details>
+    <details><summary>GitHub 저장소를 Public으로 해도 되나요</summary><div class="ans"><p>Public은 누구나 파일 내용을 볼 수 있습니다. 올리기 전에 index.html에 비밀번호나 학생·교직원 개인정보가 들어 있지 않은지 확인하세요. 길 2의 설치본에서 입력한 자료는 파일이 아니라 Firebase에 쌓이므로 저장소에는 남지 않습니다.</p></div></details>
   </div>
 </section>
 
 <footer>
   <p class="f-name">만든이 2026 최창훈</p>
   <p>설치 안내와 화면 캡처는 『학교 업무를 바꾼 웹사이트 30』 원고를 바탕으로 만든이가 작성했습니다. 문의 sig101@hanmail.net</p>
+  <details class="lic">
+    <summary>QR 생성 라이브러리 라이선스 (QRCode.js: MIT)</summary>
+<pre>The MIT License (MIT)
+
+Copyright (c) 2012 davidshimjs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+  </details>
   <p>Firebase, Google, GitHub, Vercel 등 서비스 이름은 각 회사의 상표이며, 이 페이지는 해당 회사와 관계가 없습니다.</p>
   <details class="lic">
     <summary>글꼴 라이선스 (고운바탕, Pretendard: SIL OFL 1.1)</summary>
@@ -337,16 +387,28 @@ var IMG={"1":"data:image/webp;base64,UklGRtSEAABXRUJQVlA4IMiEAABQYAKdASpMBHMCPpV
 </script>
 <script>
 (function(){
-  /* ---------- 설치 사이트 ---------- */
+  /* ---------- 길과 사이트 ---------- */
+  var PATHS={
+    intro:{name:'내 첫 페이지 올리기',stages:['gh','vc','sh'],acct:'개인 구글 계정(Gmail)',file:'1차시에 AI가 만들어 저장한 index.html',
+      lead:'입문 2차시 실습입니다. 1차시에 만든 index.html 한 장을 GitHub 서랍에 넣고, Vercel로 내 주소를 받아 휴대폰에서 열어 봅니다. 그림을 보며 한 단계씩 따라 하세요.',
+      foot:'<span><b>25분</b>GitHub에 올리기</span><span><b>20분</b>Vercel로 주소 받기</span><span><b>15분</b>공유하고 고쳐 보기</span>'},
+    school:{name:'우리 학교에 설치하기',stages:['fb','gh','vc'],acct:'학교 구글 계정',file:'Firebase 마지막 단계에서 내려받은 index.html',
+      lead:'체험판 대신 학교 전용 주소로 사이트를 설치합니다. 세 곳에 공간을 만들면, 처음 한 번은 20분 안팎, 두 번째부터는 10분이면 끝납니다.',
+      foot:'<span><b>20분</b>처음 한 번</span><span><b>10분</b>두 번째부터</span><span><b>0원</b>무료 사용 한도 안에서</span>'}
+  };
   var SITES={
     fee:{name:'교원 자율연수비 정산',url:'https://training-fee-manager.vercel.app',repo:'fee-manager'},
     tt:{name:'반별 시간표 만들기',url:'https://elementary-class-timetable.vercel.app',repo:'class-timetable'}
   };
 
-  /* ---------- 단계: [설명, 그림 번호들, 그림 이름, 덧붙임들] 덧붙임 = ['w'주의 | 't'요령 | 'f'자율연수비 전용, 글] ---------- */
-  var ST=[
-    {k:'fb',t:'Firebase',w:'자료 창고 만들기',d:'구글이 제공하는 서비스로, 선생님들이 각자 입력한 내용을 한곳에 모아 서로의 화면에서 볼 수 있게 합니다. 무료 사용 한도 안에서는 비용이 들지 않습니다.',steps:[
-      ['크롬에서 학교 구글 계정으로 로그인한 뒤, 주소창에 firebase.google.com을 입력해 접속합니다.',[1],'Firebase 첫 화면'],
+  /* ---------- 단계
+     steps: [설명, 그림 번호들, 그림 이름, 덧붙임들]
+     설명이 {intro:'',school:''} 이면 길마다 다른 글
+     덧붙임: [종류, 글, 보일 길(생략하면 모두)]  종류 w=주의 t=요령 f=자율연수비 전용 q=QR 만들기 칸
+  ---------- */
+  var ST={
+    fb:{t:'Firebase',w:'자료 창고 만들기',d:'구글이 제공하는 서비스로, 선생님들이 각자 입력한 내용을 한곳에 모아 서로의 화면에서 볼 수 있게 합니다. 무료 사용 한도 안에서는 비용이 들지 않습니다.',steps:[
+      ['크롬에서 {acct}으로 로그인한 뒤, 주소창에 firebase.google.com을 입력해 접속합니다.',[1],'Firebase 첫 화면'],
       ['화면 오른쪽 위 [콘솔로 이동]을 누르면 Firebase 관리 화면(콘솔)이 열립니다.',[2],'Firebase 콘솔'],
       ['[프로젝트 만들기]를 누르고 프로젝트 이름을 입력합니다. 구글 개발자 프로그램 가입은 꺼 두어도 됩니다.',[3],'프로젝트 이름 정하기',[['t','이름은 {repo}처럼 영문, 숫자, 하이픈(-)으로 용도를 알아보기 쉽게 정하면 나중에 찾기 편합니다.']]],
       ['[계속]을 눌러 다음 단계로 갑니다. 구글 애널리틱스는 꺼 두어도 됩니다. 설정을 마치면 [프로젝트 만들기]를 누릅니다.',[4],'프로젝트 만들기'],
@@ -363,84 +425,128 @@ var IMG={"1":"data:image/webp;base64,UklGRtSEAABXRUJQVlA4IMiEAABQYAKdASpMBHMCPpV
       ['설치 마법사 화면에서 보안 규칙을 복사합니다. Firebase의 [Firestore] → [규칙] 탭에 붙여 넣고 [게시]를 누릅니다. 이 규칙이 비밀번호를 모르는 사람의 접근을 막습니다.',[15,16],'보안 규칙 복사와 게시'],
       ['설치 마법사 화면에서 설정이 끝난 index.html 파일을 내려받습니다.',[17],'설정이 끝난 index.html 내려받기']],
      note:['f','교원 자율연수비 정산에는 학교 전체를 관리하는 별도 관리자 화면이 없습니다. 한 해 동안 쌓인 자료는 누구도 지울 수 없게 막혀 있다가, 학년도 마지막 달인 2월 1일부터 그룹을 만든 관리자 화면에 [🗑 그룹 삭제] 단추가 나타납니다. 2월 최종정산을 마치고 엑셀로 내려받아 보관한 뒤 지우고, 새 학년도에는 새 그룹을 만들어 씁니다.']},
-    {k:'gh',t:'GitHub',w:'파일 서랍 만들기',d:'파일 하나를 올려 두기만 하면 되므로 개발 지식이 없어도 괜찮습니다. 한 번 Vercel과 연결해 두면, 나중에 파일을 고쳐 올릴 때마다 같은 주소에 자동으로 반영됩니다.',steps:[
-      ['크롬 주소창에 github.com을 입력해 접속합니다. [Sign up]을 눌러 학교 구글 계정으로 가입합니다.',[18],'GitHub 첫 화면'],
-      ['로그인한 뒤 화면 왼쪽 위 [Create repository]를 누릅니다. 저장소(repository)는 파일을 넣어 두는 서랍입니다.',[19],'저장소 만들기'],
-      ['[Repository name]에 저장소 이름을 입력하고, 공개 범위는 [Public]으로 둔 채 [Create repository]를 누릅니다.',[20],'저장소 이름과 공개 범위',[['t','{repo}처럼 Firebase 프로젝트와 같은 이름을 쓰면 구분하고 관리하기 쉽습니다.'],['w','Public은 누구나 파일 내용을 볼 수 있습니다. 파일에 비밀번호나 개인정보가 들어 있지 않은지 확인하세요.']]],
+    gh:{t:'GitHub',w:'파일 서랍 만들기',d:'파일 하나를 올려 두기만 하면 되므로 개발 지식이 없어도 괜찮습니다. 한 번 Vercel과 연결해 두면, 나중에 파일을 고쳐 올릴 때마다 같은 주소에 자동으로 반영됩니다.',steps:[
+      ['크롬 주소창에 github.com을 입력해 접속합니다. [Sign up]을 눌러 {acct}으로 가입합니다.',[18],'GitHub 첫 화면'],
+      ['로그인한 뒤 화면 왼쪽 위 [Create repository]를 누릅니다. 저장소(repository)는 파일을 넣어 두는 서랍입니다.',[19],'저장소 만들기',[['t','오른쪽 위 [+] → [New repository]로 들어가도 같은 화면이 나옵니다.']]],
+      ['[Repository name]에 저장소 이름을 입력하고, 공개 범위는 [Public]으로 둔 채 [Create repository]를 누릅니다.',[20],'저장소 이름과 공개 범위',[['t','{repo}처럼 Firebase 프로젝트와 같은 이름을 쓰면 구분하고 관리하기 쉽습니다.','school'],['t','{repo}처럼 무엇을 만든 사이트인지 알 수 있는 이름을 쓰세요.','intro'],['w','이름에 한글이나 띄어쓰기를 넣으면 주소가 이상해집니다. 영어 소문자와 하이픈(-)만 쓰세요.'],['w','Public은 누구나 파일 내용을 볼 수 있습니다. 파일에 비밀번호나 개인정보가 들어 있지 않은지 확인하세요.']]],
       ['index.html을 올리기 위해 [uploading an existing file]을 누릅니다.',[21],'있는 파일 올리기'],
-      ['Firebase 마지막 단계에서 내려받은 index.html을 화면 가운데로 끌어다 놓습니다. 목록에 index.html이 보이면 아래쪽 [Commit changes]를 누릅니다.',[22],'index.html 올리기']]},
-    {k:'vc',t:'Vercel',w:'주소 만들기',d:'GitHub에 보관한 파일을 인터넷에 공개하고 접속 주소를 만들어 줍니다. 이 주소를 선생님들께 안내하면 각자의 컴퓨터에서 사이트를 쓸 수 있습니다. 무료 요금제 한도 안에서는 비용이 들지 않습니다.',steps:[
-      ['크롬 주소창에 vercel.com을 입력해 접속합니다. [Sign up]을 눌러 학교 구글 계정으로 가입합니다.',[23],'Vercel 첫 화면',[['t','연수 길잡이 2차시처럼 [Continue with GitHub]로 가입해도 됩니다. 그러면 3단계의 GitHub 연결이 이미 되어 있습니다.']]],
+      ['{file}을 화면 가운데로 끌어다 놓습니다. 목록에 index.html이 보이면 아래쪽 [Commit changes]를 누릅니다.',[22],'index.html 올리기',[['w','폴더째 끌어다 놓으면 index.html이 폴더 안에 들어가 주소에서 404가 납니다. 파일만 끌어다 놓으세요.'],['w','파일 이름이 index.html.txt이거나 Index.html처럼 대문자면 웹페이지로 열리지 않습니다. 1차시에 저장한 파일 이름을 확인하세요.','intro']]]]},
+    vc:{t:'Vercel',w:'주소 만들기',d:'GitHub에 보관한 파일을 인터넷에 공개하고 접속 주소를 만들어 줍니다. 무료 요금제 한도 안에서는 비용이 들지 않습니다.',steps:[
+      [{intro:'크롬 주소창에 vercel.com을 입력해 접속합니다. [Sign up]을 누르고 [Continue with GitHub]로 가입합니다. 방금 만든 GitHub 계정과 바로 연결됩니다.',school:'크롬 주소창에 vercel.com을 입력해 접속합니다. [Sign up]을 눌러 학교 구글 계정으로 가입합니다.'},[23],'Vercel 첫 화면',[['t','[Continue with GitHub]로 가입해도 됩니다. 그러면 3단계의 GitHub 연결이 이미 되어 있습니다.','school']]],
       ['로그인한 뒤 화면 오른쪽 위 [Add New…] → [Project]를 누릅니다.',[24],'프로젝트 추가'],
-      ['그림 같은 화면이 나오면 아직 GitHub가 연결되지 않은 상태입니다. 왼쪽 아래 [Import Git Repository]에서 맨 위 [GitHub]를 누르고, GitHub에 로그인한 뒤 접근 권한을 묻는 화면에서 [Authorize]를 누릅니다.',[25],'GitHub 접근 권한 요청'],
+      ['그림 같은 화면이 나오면 아직 GitHub가 연결되지 않은 상태입니다. 왼쪽 아래 [Import Git Repository]에서 맨 위 [GitHub]를 누르고, GitHub에 로그인한 뒤 접근 권한을 묻는 화면에서 [Authorize]를 누릅니다.',[25],'GitHub 접근 권한 요청',[['t','[Continue with GitHub]로 가입했다면 이 화면이 나오지 않을 수 있습니다. 그러면 다음 단계로 넘어가세요.','intro']]],
       ['로그인만으로는 Vercel이 저장소를 볼 수 없습니다. [Install]을 눌러 Vercel이 내 저장소를 읽도록 허용합니다.',[26],'GitHub와 Vercel 연결',[['t','컴퓨터에 프로그램을 설치하는 것이 아니라, 두 서비스를 연결하고 접근 권한을 주는 절차입니다.']]],
-      ['연결이 끝나면 저장소 목록이 나타납니다. 앞에서 만든 저장소를 찾아 [Import]를 누릅니다.',[27],'저장소 가져오기(Import)'],
+      ['연결이 끝나면 저장소 목록이 나타납니다. 앞에서 만든 저장소를 찾아 [Import]를 누릅니다.',[27],'저장소 가져오기(Import)',[['t','저장소가 목록에 없으면 [Adjust GitHub App Permissions]에서 그 저장소 접근을 허용하세요.']]],
       ['설정 화면은 고치지 않고 [Deploy]를 누릅니다. 축하 화면이 나오면 [Continue to Dashboard]를 누릅니다.',[28],'Deploy 설정 화면'],
       ['2단계 인증(2FA)을 켜겠느냐는 화면이 나오면 [Skip securing my account]를 눌러 넘어갑니다.',[29],'2단계 인증 건너뛰기',[['t','계정이 위험해지는 것이 아니라 \'나중에\'라는 뜻입니다. [Settings] → [Security]에서 언제든 켤 수 있습니다.']]],
-      ['[Domains] 아래에 사이트 주소가 나옵니다. 이 주소를 선생님들께 안내하면 설치가 끝납니다.',[30],'사이트 주소 확인']],
-     end:true}
-  ];
+      [{intro:'[Domains] 아래에 나온 …vercel.app 주소가 내 사이트 주소입니다. 주소를 눌러 내 페이지가 열리는지 확인합니다.',school:'[Domains] 아래에 사이트 주소가 나옵니다. 이 주소를 선생님들께 안내하면 설치가 끝납니다.'},[30],'사이트 주소 확인',[['t','배포 기록에 나오는 긴 주소 대신 [Domains]의 짧은 주소를 쓰세요.']]]]},
+    sh:{t:'확인하기',w:'공유하고 고쳐 보기',d:'내 주소를 휴대폰으로 열어 보고, GitHub에서 글자 하나를 고쳐 사이트가 저절로 바뀌는 것을 확인합니다. 이것이 GitHub와 Vercel을 연결한 이유입니다.',steps:[
+      ['아래 칸에 Vercel에서 받은 내 주소를 넣고 [QR 만들기]를 누릅니다.',[],'',[['q','']]],
+      ['옆 선생님 휴대폰 카메라로 QR을 찍어 내 페이지가 열리는지 확인합니다. 나도 옆 선생님의 QR을 찍어 봅니다.',[],''],
+      ['GitHub 저장소에서 index.html을 누르고, 오른쪽 위 연필 모양 [Edit this file]을 누릅니다.',[],''],
+      ['제목 글자 하나를 고친 뒤 [Commit changes]를 누릅니다. 확인 창이 한 번 더 나오면 다시 [Commit changes]를 누릅니다.',[],''],
+      ['1~2분 뒤 내 사이트를 새로고침해 바뀐 글자가 보이는지 확인합니다. 주소는 그대로인데 내용만 바뀝니다.',[],'',[['w','바뀌지 않으면 PC는 [Ctrl+Shift+R], 휴대폰은 시크릿 창으로 열어 보세요. Vercel의 [Deployments] 목록 맨 위에 새 줄이 생겼는지도 확인하세요.']]]]}
+  };
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ui(t){return t.replace(/\[([^\]]+)\]/g,'<span class="ui">$1</span>')}
-  var site='fee';
-  try{var sv=localStorage.getItem('vibe-install-site');if(SITES[sv])site=sv}catch(e){}
-  function fill(t){return t.replace(/\{site\}/g,SITES[site].name).replace(/\{repo\}/g,"'"+SITES[site].repo+"'")}
-  function txt(t){return ui(esc(fill(t)))}
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
-  /* ---------- 저장 ---------- */
-  var KEY='vibe-install-done',done={};
-  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  var path=PATHS[ls('vibe-install-path')]?ls('vibe-install-path'):'intro';
+  var site=SITES[ls('vibe-install-site')]?ls('vibe-install-site'):'fee';
+  /* 길잡이·용어 안내에서 ?path=intro|school&go=gh-2 로 들어오면 그 길과 단계를 열고, 주소에서 지움 */
+  var GO=null;
+  try{var qp=new URLSearchParams(location.search);if(PATHS[qp.get('path')])path=qp.get('path');GO=qp.get('go');
+    if(qp.get('path')||GO){var u=new URL(location.href);u.searchParams.delete('path');u.searchParams.delete('go');history.replaceState(history.state,'',u.pathname+u.search)}}catch(e){}
 
-  /* ---------- 그리기 ---------- */
+  function fill(t){
+    var P=PATHS[path];
+    return t.replace(/\{site\}/g,SITES[site].name).replace(/\{repo\}/g,"'"+(path==='intro'?'my-timer':SITES[site].repo)+"'").replace(/\{acct\}/g,P.acct).replace(/\{file\}/g,P.file);
+  }
+  function txt(t){if(typeof t==='object')t=t[path];return ui(esc(fill(t)))}
+
+  /* ---------- 저장: 길마다 따로 ---------- */
+  var done={};
+  try{done=JSON.parse(ls('vibe-install-done2'))||{}}catch(e){}
+  function key(k,i){return path+':'+k+'-'+i}
+  function save(){ls('vibe-install-done2',JSON.stringify(done))}
+
   var stagesEl=document.getElementById('stages'),panels=document.getElementById('stagePanels');
   var LAB={w:'주의',t:'요령',f:'자율연수비'};
+  function qrTool(){return '<div class="qr-tool"><div class="qr-row"><input type="url" inputmode="url" class="qrInput" placeholder="https://내사이트이름.vercel.app" aria-label="내 사이트 주소"><button type="button" class="btn qrMake">QR 만들기</button></div><p class="sub qrMsg" hidden></p><div class="qrBox" hidden></div></div>'}
   function extra(x){
-    if(x[0]==='f'&&site!=='fee')return '';
+    if(x[2]&&x[2]!==path)return '';
+    if(x[0]==='f'&&(path!=='school'||site!=='fee'))return '';
+    if(x[0]==='q')return qrTool();
     return '<p class="'+(x[0]==='w'?'warnbox':x[0]==='t'?'tipbox':'feebox')+'"><span class="lab">'+LAB[x[0]]+'</span><span>'+txt(x[1])+'</span></p>';
   }
+
   function render(){
-    stagesEl.innerHTML=ST.map(function(s,si){return '<button type="button" role="tab" id="tab-'+s.k+'" aria-controls="p-'+s.k+'" data-s="'+si+'"><i>'+(si+1)+'</i><span><b>'+s.t+'</b><small></small></span></button>'}).join('');
-    panels.innerHTML=ST.map(function(s,si){
-      var h='<div class="stage" role="tabpanel" id="p-'+s.k+'" aria-labelledby="tab-'+s.k+'"><div class="s-intro"><h3>'+(si+1)+'. '+esc(s.t)+'에 '+esc(s.w)+'</h3><p>'+esc(s.d)+'</p></div><ol class="steps">';
+    var P=PATHS[path],list=P.stages;
+    document.getElementById('lead').textContent=P.lead;
+    document.getElementById('boardFoot').innerHTML=P.foot;
+    document.querySelector('.place[data-p="fb"]').classList.toggle('off',path==='intro');
+    document.querySelectorAll('[data-only]').forEach(function(el){el.hidden=el.getAttribute('data-only')!==path});
+    document.querySelectorAll('.path').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-path')===path?'true':'false')});
+    /* 시작하기 전에 */
+    var prep='<dt>계정</dt><dd>'+(path==='intro'?'<b>개인 구글 계정(Gmail)</b>으로 GitHub에 가입하고, Vercel은 [Continue with GitHub]로 들어갑니다.':'<b>학교 구글 계정</b> 하나로 Firebase, GitHub, Vercel에 모두 가입합니다. 학교가 관리하는 계정이어야 담당자가 바뀌어도 이어서 관리할 수 있습니다.')+'</dd>';
+    if(path==='intro'){
+      prep+='<dt>올릴 파일</dt><dd>1차시에 AI가 만들어 저장한 <b>index.html</b>. 파일을 더블클릭해 크롬에서 열리는지 먼저 확인하세요.</dd>';
+      prep+='<dt>처음 보는 말</dt><dd>저장소, 커밋, 배포 같은 말이 낯설면 <a href="./words.html" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;text-underline-offset:3px">처음 만나는 말들 ↗</a>을 함께 열어 두세요.</dd>';
+    }else{
+      prep+='<dt>설치할 사이트</dt><dd><div class="pick-site" id="pickSite">'+Object.keys(SITES).map(function(k){return '<button type="button" data-site="'+k+'" aria-pressed="'+(k===site)+'"><b>'+esc(SITES[k].name)+'</b><small>'+esc(SITES[k].url.replace('https://',''))+'</small></button>'}).join('')+'</div></dd>';
+      prep+='<dt>내려받기</dt><dd><a href="'+SITES[site].url+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;text-underline-offset:3px">'+esc(SITES[site].name)+' 체험판 ↗</a>에 들어가 설치 파일을 내려받습니다. 반별 시간표처럼 설치 마법사 화면이 다를 때는 그 화면의 안내를 따르세요.</dd>';
+    }
+    document.getElementById('prepList').innerHTML=ui(prep);
+    /* 단계 탭과 패널 */
+    stagesEl.innerHTML=list.map(function(k,si){return '<button type="button" role="tab" id="tab-'+k+'" aria-controls="p-'+k+'" data-k="'+k+'"><i>'+(si+1)+'</i><span><b>'+ST[k].t+'</b><small></small></span></button>'}).join('');
+    panels.innerHTML=list.map(function(k,si){
+      var s=ST[k],h='<div class="stage" role="tabpanel" id="p-'+k+'" aria-labelledby="tab-'+k+'"><div class="s-intro"><h3>'+(si+1)+'. '+esc(s.w)+(k==='sh'?'':' ('+esc(s.t)+')')+'</h3><p>'+esc(s.d)+'</p></div><ol class="steps">';
       s.steps.forEach(function(st,i){
-        var key=s.k+'-'+i,ex=(st[3]||[]).map(extra).join('');
-        h+='<li class="step'+(done[key]?' done':'')+'" id="st-'+key+'"><span class="n">'+(i+1)+'</span><p class="tx">'+txt(st[0])+'</p>'+
-          '<div class="extras">'+ex+'<div class="figs">'+st[1].map(function(n,j){return '<button type="button" class="fig" data-img="'+n+'" data-cap="'+esc(s.t+' '+(i+1)+'단계: '+st[2])+'"><img data-src="'+n+'" alt="'+esc(st[2])+(st[1].length>1?' '+(j+1):'')+'" loading="lazy" width="320" height="200"><span class="cap">그림 '+n+'. '+esc(st[2])+(st[1].length>1?' ('+(j+1)+')':'')+'</span></button>'}).join('')+'</div>'+
-          '<div class="done-row"><label class="did"><input type="checkbox" data-k="'+key+'"'+(done[key]?' checked':'')+'> 했어요</label></div></div></li>';
+        var kk=key(k,i),ex=(st[3]||[]).map(extra).join('');
+        h+='<li class="step'+(done[kk]?' done':'')+'" id="st-'+k+'-'+i+'"><span class="n">'+(i+1)+'</span><p class="tx">'+txt(st[0])+'</p><div class="extras">'+ex+
+          (st[1].length?'<div class="figs">'+st[1].map(function(n,j){return '<button type="button" class="fig" data-img="'+n+'" data-cap="'+esc(s.t+' '+(i+1)+'단계: '+st[2])+'"><img src="'+IMG[n]+'" alt="'+esc(st[2])+'" loading="lazy"><span class="cap">그림 '+n+'. '+esc(st[2])+(st[1].length>1?' ('+(j+1)+')':'')+'</span></button>'}).join('')+'</div>':'')+
+          '<div class="done-row"><label class="did"><input type="checkbox" data-k="'+kk+'"'+(done[kk]?' checked':'')+'> 했어요</label></div></div></li>';
       });
       h+='</ol>';
-      if(s.note)h+=s.note[0]==='f'&&site!=='fee'?'':'<p class="notebox"><b>알아 두세요</b> '+txt(s.note[1])+'</p>';
-      h+='<div class="stage-end" data-end="'+si+'" hidden><p>'+(s.end?'설치가 끝났습니다. 주소를 선생님들께 안내하세요.':esc(s.t)+' 단계를 마쳤습니다.')+'</p>'+(s.end?'<a class="btn" href="./?q=QR%20%EB%A7%8C%EB%93%A4%EA%B8%B0" target="_blank" rel="noopener">길잡이에서 주소 QR 만들기 ↗</a>':'<button type="button" class="btn" data-next="'+(si+1)+'">다음: '+esc(ST[si+1].t)+' →</button>')+'</div></div>';
+      if(s.note&&path==='school'&&site==='fee')h+='<p class="notebox"><b>알아 두세요</b> '+txt(s.note[1])+'</p>';
+      var last=si===list.length-1,endMsg;
+      if(!last)endMsg='<p>'+esc(s.t)+' 단계를 마쳤습니다.</p><button type="button" class="btn" data-next="'+list[si+1]+'">다음: '+esc(ST[list[si+1]].w)+' →</button>';
+      else if(path==='intro')endMsg='<p>2차시 실습을 마쳤습니다. 내 사이트가 인터넷에 올라갔어요.</p><a class="btn" href="./" target="_blank" rel="noopener">길잡이에서 진도 체크하기 ↗</a>';
+      else endMsg='<p>설치가 끝났습니다. 주소를 QR로 만들어 선생님들께 안내하세요.</p>'+qrTool();
+      h+='<div class="stage-end" data-end="'+k+'" hidden>'+endMsg+'</div></div>';
       return h;
     }).join('');
-    /* 그림 채우기 */
-    panels.querySelectorAll('img[data-src]').forEach(function(im){var n=+im.getAttribute('data-src');im.src=IMG[n];im.removeAttribute('width');im.removeAttribute('height')});
-    document.getElementById('dlLine').innerHTML='<a href="'+SITES[site].url+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;text-underline-offset:3px">'+esc(SITES[site].name)+' 체험판 ↗</a>에 들어가 설치 파일을 내려받습니다. 반별 시간표처럼 설치 마법사 화면이 다를 때는 그 화면의 안내를 따르세요.';
+    var saved=ls('vibe-course-url');if(saved)panels.querySelectorAll('.qrInput').forEach(function(i){i.value=saved});
     progress();
   }
   function progress(){
-    ST.forEach(function(s,si){
-      var n=s.steps.filter(function(_,i){return done[s.k+'-'+i]}).length,b=stagesEl.querySelector('[data-s="'+si+'"]');
+    PATHS[path].stages.forEach(function(k){
+      var s=ST[k],n=s.steps.filter(function(_,i){return done[key(k,i)]}).length,b=stagesEl.querySelector('[data-k="'+k+'"]');
       b.querySelector('small').textContent=s.w+' '+n+'/'+s.steps.length;
       b.classList.toggle('full',n===s.steps.length);
-      panels.querySelector('[data-end="'+si+'"]').hidden=n!==s.steps.length;
+      panels.querySelector('[data-end="'+k+'"]').hidden=n!==s.steps.length;
     });
   }
-  var cur=0;
-  function show(si,scroll){
-    cur=si;
-    stagesEl.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',+b.getAttribute('data-s')===si?'true':'false')});
-    ST.forEach(function(s,i){document.getElementById('p-'+s.k).hidden=i!==si});
-    try{localStorage.setItem('vibe-install-stage',si)}catch(e){}
+  var cur=null;
+  function show(k,scroll){
+    var list=PATHS[path].stages;if(list.indexOf(k)<0)k=list[0];cur=k;
+    stagesEl.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-k')===k?'true':'false')});
+    list.forEach(function(x){document.getElementById('p-'+x).hidden=x!==k});
+    ls('vibe-install-stage-'+path,k);
     if(scroll)document.getElementById('stepsSec').scrollIntoView({block:'start'});
   }
+  function setPath(p){path=p;ls('vibe-install-path',p);render();show(ls('vibe-install-stage-'+p),false)}
 
-  try{var s0=+localStorage.getItem('vibe-install-stage');if(s0>=0&&s0<ST.length)cur=s0}catch(e){}
-  render();show(cur,false);
+  setPath(path);
+  if(GO){var gk=GO.split('-')[0],el=document.getElementById('st-'+GO);
+    if(el&&PATHS[path].stages.indexOf(gk)>=0){show(gk,false);setTimeout(function(){el.scrollIntoView({block:'start'});el.classList.add('found');setTimeout(function(){el.classList.remove('found')},4000)},150)}}
 
-  stagesEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.getAttribute('data-s'),false)});
+  document.getElementById('paths').addEventListener('click',function(e){var b=e.target.closest('.path');if(b&&b.getAttribute('data-path')!==path)setPath(b.getAttribute('data-path'))});
+  stagesEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.getAttribute('data-k'),false)});
+  document.getElementById('prepList').addEventListener('click',function(e){
+    var b=e.target.closest('#pickSite button');if(!b)return;site=b.getAttribute('data-site');ls('vibe-install-site',site);render();show(cur,false);
+  });
   panels.addEventListener('change',function(e){
     var k=e.target.getAttribute('data-k');if(!k)return;
     done[k]=e.target.checked;if(!done[k])delete done[k];save();
@@ -448,15 +554,18 @@ var IMG={"1":"data:image/webp;base64,UklGRtSEAABXRUJQVlA4IMiEAABQYAKdASpMBHMCPpV
   });
   panels.addEventListener('click',function(e){
     var f=e.target.closest('.fig');if(f){openZoom(+f.getAttribute('data-img'),f.getAttribute('data-cap'));return}
-    var nx=e.target.closest('[data-next]');if(nx){show(+nx.getAttribute('data-next'),true)}
+    var nx=e.target.closest('[data-next]');if(nx){show(nx.getAttribute('data-next'),true);return}
+    var q=e.target.closest('.qrMake');
+    if(q){
+      var tool=q.closest('.qr-tool'),inp=tool.querySelector('.qrInput'),box=tool.querySelector('.qrBox'),m=tool.querySelector('.qrMsg');
+      var v=inp.value.trim();if(v&&!/^https?:\/\//.test(v))v='https://'+v;
+      if(!v||v.length<12){m.hidden=false;m.textContent='주소를 넣어 주세요. 예: https://내사이트이름.vercel.app';box.hidden=true;return}
+      m.hidden=true;box.innerHTML='';box.hidden=false;
+      if(window.QRCode){new QRCode(box,{text:v,width:180,height:180})}
+      else{box.hidden=true;m.hidden=false;m.textContent='QR 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'}
+      ls('vibe-course-url',v);
+    }
   });
-  document.getElementById('pickSite').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;site=b.getAttribute('data-site');
-    try{localStorage.setItem('vibe-install-site',site)}catch(err){}
-    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    render();show(cur,false);
-  });
-  document.querySelectorAll('#pickSite button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-site')===site?'true':'false')});
 
   /* ---------- 그림 크게 보기: 뒤로 가기로 닫힘 (주소에 # 없음) ---------- */
   var dlg=document.getElementById('zoom');
