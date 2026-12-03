@@ -201,6 +201,8 @@ ol.how-list>li::before{content:counter(hw);width:20px;height:20px;border-radius:
 .how .tip{font-size:14px;color:var(--fg)}
 .how .tip b{color:var(--brand);margin-right:4px}
 .how .ui-note{font-size:12.5px;color:var(--muted)}
+.howgo{align-self:flex-start;font-size:14px;font-weight:700;color:var(--surface);background:var(--brand);border-radius:8px;padding:6px 14px;text-decoration:none}
+.howgo:hover{filter:brightness(1.15)}
 .ui{font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .links a{font-size:14.5px;font-weight:600;color:var(--brand);text-underline-offset:3px}
@@ -448,7 +450,7 @@ mark.blank{background:var(--s3t);color:var(--s3);font-weight:700;border-radius:3
     <details><summary>Firebase에 저장이 안 돼요<span class="err">permission-denied</span></summary><div class="ans"><p>보안 규칙이 막고 있습니다. 테스트 모드는 만든 날부터 약 30일 뒤 자동으로 막히니 규칙의 날짜를 확인하세요. 9차시에서 제대로 된 규칙으로 바꿉니다.</p></div></details>
     <details><summary>구글 로그인 창이 안 떠요<span class="err">unauthorized-domain</span></summary><div class="ans"><p>Firebase 콘솔 → Authentication → 설정 → 승인된 도메인에 <code>내프로젝트.vercel.app</code>을 추가하세요. <code>https://</code>는 빼고 넣습니다.</p></div></details>
     <details><summary>API를 불렀는데 CORS 오류가 나요<span class="err">CORS</span></summary><div class="ans"><p>그 API가 브라우저에서 직접 부르는 것을 막는 경우입니다. 10차시의 Vercel 서버리스 함수(<code>/api</code>)로 대신 호출하면 해결됩니다.</p></div></details>
-    <details><summary>설치한 사이트 첫 화면에 "네트워크 인증에 실패했습니다"가 나와요</summary><div class="ans"><p>Firebase Authentication의 로그인 방법에서 익명이 꺼져 있습니다. 익명을 켜고 저장하세요. 자세한 순서는 <a href="./install.html" target="_blank" rel="noopener">우리 학교에 설치하기</a>의 Firebase 9단계에 있습니다.</p></div></details>
+    <details><summary>설치한 사이트 첫 화면에 "네트워크 인증에 실패했습니다"가 나와요</summary><div class="ans"><p>Firebase Authentication의 로그인 방법에서 익명이 꺼져 있습니다. 익명을 켜고 저장하세요. 자세한 순서는 <a href="./install.html?path=school&amp;go=fb-8" target="_blank" rel="noopener">우리 학교에 설치하기</a>의 Firebase 9단계에 있습니다.</p></div></details>
     <details><summary>Vercel이 2단계 인증을 켜라고 해요</summary><div class="ans"><p>Skip securing my account를 눌러 넘어가도 됩니다. '나중에'라는 뜻이며 Settings → Security에서 언제든 켤 수 있습니다.</p></div></details>
     <details><summary>스킬을 만들었는데 적용이 안 되는 것 같아요</summary><div class="ans"><p>스킬(지침)이 켜져 있는지 먼저 보고, 새 대화를 열어 시험하세요. 그래도 안 되면 스킬의 '언제 쓰나' 설명을 내 요청과 비슷한 말로 바꾸고, 규칙을 10줄 이내로 줄여 보세요. 도구와 요금제에 따라 스킬 기능의 이름과 위치가 다릅니다.</p></div></details>
     <details><summary>/grill-me를 입력해도 질문을 하지 않아요</summary><div class="ans"><p>스킬이 추가되어 있고 켜져 있는지 확인한 뒤 새 대화에서 다시 시험하세요. 스킬을 쓸 수 없는 AI라면 11차시의 '기능 명세서 인터뷰' 프롬프트를 쓰거나, 스킬 원본(SKILL.md)의 내용을 GPTs·Gem 지침에 붙여 넣어 쓰세요.</p></div></details>
@@ -724,7 +726,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
     rules:['보안 규칙 안내','https://firebase.google.com/docs/firestore/security/get-started'],
     env:['Vercel 환경변수','https://vercel.com/docs/environment-variables'],fn:['Vercel 서버리스 함수','https://vercel.com/docs/functions'],
     studio:['Google AI Studio','https://aistudio.google.com'],lic:['오픈소스 라이선스 고르기','https://choosealicense.com'],
-    font:['한글 무료 글꼴(OFL)','https://fonts.google.com/?subset=korean'],words:['처음 만나는 말들(용어 안내)','./words.html'],install:['우리 학교에 설치하기','./install.html'],
+    font:['한글 무료 글꼴(OFL)','https://fonts.google.com/?subset=korean'],words:['처음 만나는 말들(용어 안내)','./words.html'],install:['우리 학교에 설치하기','./install.html?path=school'],deploy:['그림과 함께 올리기(GitHub·Vercel)','./install.html?path=intro'],
     grill:['grill-me 스킬 원본','https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me'],fdl:['Frontend-Design 스킬 원본','https://github.com/anthropics/skills/tree/main/skills/frontend-design'],hub:['학교 연장통',HUB]
   };
 
@@ -740,7 +742,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
      items:['GitHub 저장소 만들고 올리기','Vercel로 배포하기','QR로 공유하고 휴대폰에서 확인하기'],
      goal:'내가 만든 웹페이지를 인터넷 주소로 배포하고 다른 사람과 공유할 수 있다.',
      steps:[[25,'GitHub에 올리기','저장소(Repository) 만들기 → 웹 화면에서 index.html 끌어다 놓기 → Commit.','실습'],[20,'Vercel로 배포하기','Import Project → 저장소 선택 → Deploy → 주소(…vercel.app) 받기.','실습'],[15,'공유하고 고쳐 보기','QR로 옆 선생님과 공유, GitHub에서 글자 하나 고쳐 자동 재배포 확인.','실습']],
-     links:['words','ghnew','vnew'],prompts:[],qr:true,
+     links:['deploy','words','ghnew','vnew'],prompts:[],qr:true,
      checks:['GitHub 저장소에 index.html을 올렸다','Vercel에서 배포 주소를 받았다','내 휴대폰에서 사이트가 열리는 것을 확인했다']},
     {no:'3',key:'s3',course:2,subj:'오류 해결과 데이터 다루기',hours:1,lec:0,prac:1,
      items:['콘솔 오류를 AI로 해결하기','요구사항 쪼개기와 나의 기본 규칙 스킬','브라우저 저장과 엑셀 업로드·다운로드'],
@@ -826,12 +828,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
   var HOW={
     's1-1':{s:['생성형 AI 대화창에 아래 \'첫 페이지 만들기\' 프롬프트를 붙여 넣고 보냅니다.','답변의 코드 상자 오른쪽 위 [복사] 버튼을 누릅니다.','메모장을 열어 붙여 넣고 [파일] → [다른 이름으로 저장]을 누릅니다.','파일 형식을 [모든 파일]로 바꾸고, 파일 이름을 index.html로, 인코딩을 [UTF-8]로 정해 저장합니다.','저장한 파일을 더블클릭해 크롬에서 열리는지 확인합니다.'],
       t:'파일 형식을 바꾸지 않으면 index.html.txt로 저장되어 웹페이지로 열리지 않습니다. 한글이 깨지면 인코딩이 UTF-8인지 확인하세요.'},
-    's2-0':{s:['github.com에 로그인하고 오른쪽 위 [+] → [New repository]를 누릅니다.','[Repository name]에 영어 소문자로 이름을 넣습니다. 예: my-timer','[Public]을 고른 채로 [Create repository]를 누릅니다.','나타난 화면에서 [uploading an existing file] 링크를 누릅니다.','index.html을 화면에 끌어다 놓고, 아래 [Commit changes]를 누릅니다.'],
-      t:'저장소 이름에 한글이나 띄어쓰기를 넣으면 배포 주소가 이상해집니다. 영어 소문자와 하이픈(-)만 쓰세요.'},
-    's2-1':{s:['vercel.com에 GitHub 계정으로 로그인합니다.','[Add New…] → [Project]를 누릅니다.','처음이면 [Install]을 눌러 Vercel이 GitHub 저장소를 볼 수 있게 허용합니다.','방금 만든 저장소 옆 [Import]를 누릅니다.','설정은 그대로 두고 [Deploy]를 누릅니다. 1분쯤 뒤 축하 화면이 나오면 완료입니다.','프로젝트 화면의 [Domains]에 적힌 …vercel.app 주소가 내 사이트 주소입니다.'],
-      t:'저장소가 목록에 안 보이면 [Adjust GitHub App Permissions]에서 해당 저장소 접근을 허용하세요.'},
-    's2-2':{s:['아래 QR 만들기 칸에 내 사이트 주소를 넣고 [QR 만들기]를 누릅니다.','옆 선생님 휴대폰으로 QR을 찍어 열리는지 확인합니다.','GitHub 저장소에서 index.html을 누르고, 오른쪽 위 연필 모양 [Edit this file]을 누릅니다.','제목 글자 하나를 고친 뒤 [Commit changes]를 누릅니다.','1~2분 뒤 사이트를 새로고침해 바뀐 내용이 보이는지 확인합니다.'],
-      t:'바뀌지 않으면 PC는 Ctrl+Shift+R, 휴대폰은 시크릿 창으로 열어 보세요.'},
+    's2-0':{s:['개인 구글 계정으로 GitHub에 가입하고 새 저장소를 만듭니다. 이름은 영어 소문자로(예: my-timer), 공개 범위는 [Public].','[uploading an existing file]을 눌러 index.html을 끌어다 놓고 [Commit changes]를 누릅니다.'],
+      t:'저장소 이름에 한글이나 띄어쓰기를 넣으면 배포 주소가 이상해집니다. 영어 소문자와 하이픈(-)만 쓰세요.',go:'gh-0'},
+    's2-1':{s:['vercel.com에서 [Continue with GitHub]로 가입하고 [Add New…] → [Project]를 누릅니다.','[Install]로 저장소 접근을 허용한 뒤, 내 저장소의 [Import] → [Deploy]를 누릅니다.','[Domains]에 적힌 …vercel.app 주소가 내 사이트 주소입니다.'],
+      t:'저장소가 목록에 안 보이면 [Adjust GitHub App Permissions]에서 해당 저장소 접근을 허용하세요.',go:'vc-0'},
+    's2-2':{s:['아래 QR 만들기 칸에 내 주소를 넣어 QR을 만들고 옆 선생님 휴대폰으로 열어 봅니다.','GitHub에서 index.html의 연필 [Edit this file]로 글자 하나를 고치고 [Commit changes]를 누릅니다.','1~2분 뒤 새로고침해 바뀐 내용을 확인합니다.'],
+      t:'바뀌지 않으면 PC는 Ctrl+Shift+R, 휴대폰은 시크릿 창으로 열어 보세요.',go:'sh-0'},
     's3-0':{s:['내 사이트를 크롬으로 열고 키보드 [F12]를 누릅니다.','개발자 도구 위쪽에서 [Console] 탭을 누릅니다.','빨간 글씨 줄을 마우스로 끌어 선택해 복사합니다.','아래 \'오류 고쳐 달라고 하기\' 프롬프트와 함께 AI에 붙여 넣습니다.','AI가 준 코드로 index.html을 바꾸고 다시 열어 봅니다.'],
       t:'빨간 줄이 여러 개면 맨 위 줄이 원인인 경우가 많습니다. 맨 위 줄부터 해결하세요.'},
     's3-1':{s:['아래 \'기본 규칙 스킬 만들기\' 프롬프트를 AI에 보내 규칙 초안을 받습니다.','초안을 읽고 내 습관과 다른 줄은 고쳐 달라고 요청합니다. 규칙은 10줄 이내가 잘 지켜집니다.','AI가 알려 준 순서대로 저장합니다. 도구마다 이름이 다릅니다. Claude는 [스킬], ChatGPT는 [GPTs] 또는 [프로젝트] 지침, Gemini는 [Gem]입니다.','새 대화를 열고 "발표자 뽑기 페이지를 만들어 주세요"처럼 짧게만 요청합니다.','index.html 하나로 나오는지, 휴대폰 화면이 맞는지 등 규칙이 지켜졌는지 확인합니다.'],
@@ -873,6 +875,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       if(hw){
         h+='<div class="how" hidden><ol class="how-list">'+hw.s.map(function(x){return '<li><span>'+ui(x)+'</span></li>'}).join('')+'</ol>';
         if(hw.t)h+='<p class="tip"><b>자주 막히는 곳</b>'+ui(hw.t)+'</p>';
+        if(hw.go)h+='<a class="howgo" href="./install.html?path=intro&amp;go='+hw.go+'" target="_blank" rel="noopener">화면 그림과 함께 따라 하기 ↗</a>';
         if(s.course===1)h+='<p class="ui-note">모르는 말이 나오면 <a href="./words.html" target="_blank" rel="noopener">처음 만나는 말들(용어 안내)</a>에서 찾아보세요.</p>';
         h+='<p class="ui-note">※ 2026년 10월 화면 기준입니다. 서비스 업데이트로 화면 구성과 버튼 이름이 바뀔 수 있으니, 같은 이름이 없으면 비슷한 이름의 버튼을 찾아 주세요.</p></div>';
       }
